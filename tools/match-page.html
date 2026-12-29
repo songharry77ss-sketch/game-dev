@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080f1a">
+<title>11번 출구에서 누구랑 걸을까? · 강남 시티</title>
+<style>
+@@type@@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffd139;--navy:#080f1a;--sub:#afbdd4;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#f9fbff;background:var(--navy)}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 15% 0,#203352,transparent 62%);word-break:keep-all}
+h1,p,figure,h2{margin:0}
+button,a{font:inherit;letter-spacing:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #85dfff;outline-offset:3px}
+button{border:none;background:none;color:inherit}
+a{text-decoration:none;color:inherit}
+main{width:min(1132px,91vw);padding:36px 0 20px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{font:italic 800 31px/1 Barlow,Impact,sans-serif;letter-spacing:-.02em}
+.logo i,.highlight{color:var(--gold)}
+header span{font-size:13px;font-weight:bold;color:#ccd8ee}
+article{margin:26px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(390px,.94fr);border:1px solid #ffffff1f;border-radius:21px;overflow:hidden;background:#111d30;box-shadow:0 24px 72px #0003}
+figure{position:relative;min-height:584px;isolation:isolate;display:flex;flex-direction:column;align-items:start;justify-content:space-between;padding:clamp(23px,3.6vw,45px)}
+figure>img,figure:before{position:absolute;inset:0;z-index:-2;object-fit:cover;object-position:57% 24%;width:100%;height:100%}
+figure:before{content:'';z-index:-1;background:linear-gradient(180deg,#070c1f37,transparent 40%,#0b101b4a 58%,#060b16f5 97%)}
+.sign{background:#0b111ff5;border-radius:5px;display:flex;gap:10px;align-items:center;padding:5px 15px 5px 5px;font-size:17px;font-weight:900;letter-spacing:-.04em}
+.sign b{font:italic 800 25px/1.3 Barlow,Impact,sans-serif;background:var(--gold);padding:0 7px;border-radius:2px;color:#0f1520}
+.sign small{font-size:13px;font-weight:500;letter-spacing:0}
+h1{letter-spacing:-.066em;line-height:1.18;font-size:clamp(40px,4.2vw,63px);font-weight:900}
+figcaption p{margin-top:18px;font-size:15px;color:#d8e4f4;line-height:1.7}
+section{padding:clamp(24px,3.5vw,50px);display:flex;flex-direction:column;justify-content:center}
+.stage{display:flex;align-items:center;justify-content:space-between;min-height:36px}
+#previous{font-size:14px;font-weight:bold;padding:8px 0 8px 14px;color:var(--sub)}
+#step{font-size:14px;letter-spacing:.05em;color:var(--gold);font-weight:bold;font-variant-numeric:tabular-nums}
+.line{height:3px;display:flex;margin:9px 0 29px;gap:6px}
+.line i{flex:1;background:#35435a}
+.line .on{background:var(--gold)}
+h2{font-size:clamp(22px,2.1vw,31px);font-weight:900;letter-spacing:-.05em;line-height:1.42}
+h2:focus{outline:0}
+#choices{display:grid;gap:10px;margin-top:24px}
+#choices button{display:flex;align-items:center;text-align:left;padding:13px 15px;border:1px solid #344760;border-radius:10px;background:#192940;font-weight:700;font-size:clamp(14px,1.16vw,17px);letter-spacing:-.032em;line-height:1.5;min-height:58px;gap:15px}
+#choices b{font:bold 15px/1 Arial,sans-serif;color:#a9c1e6}
+#choices button:after{content:'';width:7px;height:7px;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg);margin-left:auto;flex:none}
+@media(hover:hover){#choices button:hover{background:#f9cf42;color:#0b1221;border-color:#f9cf42}#choices button:hover b{color:#0b1221}}
+button:active,.save:active{transform:translateY(1px)}
+#choices button.selected{border-color:var(--gold)}
+footer{font-size:12px;line-height:1.6;color:var(--sub)}
+#result{grid-template-columns:.93fr 1.07fr}
+.card{display:grid;place-items:center;padding:32px;background:radial-gradient(circle at center,#344660,#0b1527);min-width:0}
+.card img{width:min(34vw,340px);box-shadow:0 20px 55px #0006;border-radius:12px}
+#result .highlight{font-size:16px;font-weight:bold}
+#name{font-size:clamp(34px,3.5vw,54px);margin-top:10px;letter-spacing:-.065em}
+#line{margin-top:20px;color:#f3f6ff;font-size:20px;font-weight:bold;line-height:1.68;letter-spacing:-.035em}
+#tip{margin:24px 0 30px;color:#b4c4db;font-size:16px;line-height:1.8}
+.save{display:block;padding:17px 10px;background:var(--gold);font-weight:900;text-align:center;color:var(--navy);border-radius:10px}
+.links{display:flex;justify-content:space-between;margin-top:12px}
+.links button{font-size:14px;padding:11px 0;font-weight:bold}
+#status{min-height:1.5em;color:var(--gold);font-size:13px;margin-top:4px}
+@media(max-width:815px){
+  main{width:min(100%,555px);padding:19px 0}
+  header,footer{padding:0 18px}
+  .logo{font-size:25px}header span{font-size:11px}
+  article,#result{grid-template-columns:100%;margin:16px 0;border-radius:0;border-width:1px 0}
+  figure{min-height:clamp(188px,30svh,283px);padding:19px}
+  figure>img{object-position:44% 15%}
+  .sign{font-size:13px;gap:7px;padding:4px 10px 4px 4px}.sign b{font-size:18px}.sign small{display:none}
+  h1{font-size:32px;line-height:1.14}
+  h1 br{display:none}figcaption p{font-size:12px;margin-top:7px}
+  section{padding:14px 19px 23px}
+  .line{margin:6px 0 17px}#choices{gap:8px;margin-top:16px}
+  #choices button{padding:10px 13px;min-height:50px;font-size:14px;gap:11px}
+  footer{font-size:10px;align-items:start}footer span:last-child{text-align:right}
+  .card{padding:21px}.card img{width:min(61vw,31svh,305px)}
+  #result section{padding:21px}#name{font-size:30px;margin-top:5px}
+  #line{display:none}#tip{font-size:14px;margin:12px 0 18px}
+  #result .highlight{font-size:13px}
+}
+@media(max-width:380px){h1{font-size:26px}h2{font-size:20px}figure{padding:15px}section{padding-inline:14px}#choices button{font-size:13px}.logo{font-size:22px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo">GANGNAM <i>CITY</i></div><span>11m 산책 친구 찾기</span></header>
+<article id="play">
+  <figure>
+    <img src="@@street@@" alt="게임 속 강남역 11번 출구 앞을 걷는 만복과 여울, 단비">
+    <div class="sign"><b>11</b>강남역<small>Gangnam</small></div>
+    <figcaption><h1>오늘은 <br>누구랑 <span class="highlight">걸을까?</span></h1><p>세 번 고르면 게임 속 산책 친구를 만나요.</p></figcaption>
+  </figure>
+  <section>
+    <div class="stage"><span id="step"></span><button id="previous">← 이전 질문</button></div>
+    <div class="line" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h2 id="prompt" tabindex="-1"></h2>
+    <div id="choices"></div>
+  </section>
+</article>
+<article id="result" hidden>
+  <div class="card"><img id="photo" alt=""></div>
+  <section>
+    <p class="highlight">오늘 나와 11m를 걸을 사람</p>
+    <h2 id="name" tabindex="-1"></h2>
+    <p id="line"></p>
+    <p id="tip"></p>
+    <a class="save" id="save">내 산책 카드 저장하기 ↓</a>
+    <div class="links"><button id="copy">친구에게 보낼 문구 복사</button><button id="again">다시 고르기</button></div>
+    <p id="status" role="status"></p>
+  </section>
+</article>
+<footer><span>게임 속 창작 인물 5명 · 응답은 저장되지 않습니다.</span><span>지도 © OpenStreetMap 기여자</span></footer>
+<noscript>산책 친구를 만나려면 자바스크립트를 켜 주세요.</noscript>
+</main>
+<script>
+const people=@@people@@
+const questions=[
+  ['약속까지 10분. 어디로 갈까?',[
+    [2,'처음 보는 골목으로 한 발짝'],
+    [4,'스퀘어에서 사람 구경'],
+    [0,'악기를 꺼내는 사람 앞으로'],
+    [1,'오늘의 운세를 뽑아 볼까?'],
+    [3,'음악 소리가 들리는 쪽으로']
+  ]],
+  ['눈앞에서 신호가 빨간불로 바뀌었다.',[
+    [3,'구두 굽으로 박자를 맞춘다'],
+    [1,'오늘 유독 이러네. 무슨 징조인가?'],
+    [4,'맞은편에서 누가 먼저 출발할지 본다'],
+    [2,'거울처럼 비치는 유리창에 대고 브이'],
+    [0,'옆 사람과 눈이 마주쳐 살짝 웃는다']
+  ]],
+  ['집에 가는 길, 무슨 얘기부터 할까?',[
+    [1,'그때 왼쪽 골목을 골랐다면 어땠을까?'],
+    [0,'떨리던 손이 마지막에 딱 멈추더라'],
+    [3,'아까 그 멜로디가 아직도 맴돌아'],
+    [2,'아, 이건 우리끼리만 아는 건데…'],
+    [4,'버스 놓칠 뻔한 얘기부터 해 줄게']
+  ]]
+]
+const $=id=>document.getElementById(id)
+const choices=[]
+let current=0,copyId=0
+function jump(el){
+  el.focus({preventScroll:true})
+  window.scrollTo(0,0)
+}
+function ask(index,focus=true){
+  current=index
+  $('result').hidden=true
+  $('play').hidden=false
+  $('step').textContent='0'+(index+1)+' / 03'
+  $('previous').hidden=!index
+  document.querySelectorAll('.line i').forEach((el,i)=>el.classList.toggle('on',i<=index))
+  const [question,options]=questions[index]
+  $('prompt').textContent=question
+  $('choices').replaceChildren(...options.map(([id,label],i)=>{
+    const btn=document.createElement('button')
+    const letter=document.createElement('b')
+    letter.setAttribute('aria-hidden','true')
+    letter.textContent='ABCDE'[i]
+    btn.append(letter,label)
+    if(choices[index]===id)btn.className='selected'
+    btn.onclick=()=>{
+      choices[index]=id
+      if(index<2)ask(index+1)
+      else finish(choices[0]===choices[1]?choices[0]:choices[2])
+    }
+    return btn
+  }))
+  if(focus)jump($('prompt'))
+}
+function finish(id){
+  const who=people[id]
+  $('status').textContent=''
+  $('play').hidden=true
+  $('result').hidden=false
+  $('name').textContent=who.name
+  $('line').textContent='“'+who.quote+'”'
+  $('tip').textContent=who.tip+' 게임에서 ‘거리의 인물’이나 J로 수첩을 열어 보세요. 대화한 뒤 같이 11m를 걸으면 새 이야기가 열립니다.'
+  $('photo').alt=who.name+' 산책 카드. '+who.quote
+  $('photo').src=$('save').href=who.card
+  $('save').download='gangnam-11m-'+who.key+'.jpg'
+  $('copy').onclick=async()=>{
+    const n=++copyId
+    const text='강남역 11번 출구, 오늘 내 산책 친구는 '+who.name+'! 너는 누구랑 11m 걸을래? #강남시티 #11m산책'
+    let status='문구를 복사했습니다.'
+    try{await navigator.clipboard.writeText(text)}catch{status=text}
+    if(copyId===n)$('status').textContent=status
+  }
+  jump($('name'))
+}
+$('previous').onclick=()=>ask(current-1)
+$('again').onclick=()=>{choices.length=0;copyId++;ask(0)}
+ask(0,false)
+</script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10151b"><title>강남 시티 · GANGNAM CITY</title>
+  <meta name="description" content="강남역 11번 출구에서 출발해 광장의 인물을 만나고, 강남대로를 달리거나 스카이다이빙을 즐기는 싱글 플레이 웹 체험판입니다.">
+  <meta name="application-name" content="강남 시티">
+  <link rel="icon" href="/g.svg">
+</head>
+<body>
+  <noscript>강남 시티를 플레이하려면 JavaScript와 WebGL 2를 지원하는 브라우저에서 그래픽 가속을 켜 주세요.</noscript>
+  <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13.4A9 9 0 1 1 10.6 3.1a7.1 7.1 0 0 0 10.3 10.3Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+    <symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="wave" viewBox="0 0 24 24"><g stroke-width="1.65"><path d="M6.1 13.3 3.7 8.6a1.4 1.4 0 1 1 2.5-1.3l2.4 4.5-3.2-6a1.43 1.43 0 0 1 2.55-1.3l3.19 6.05-2.4-4.8a1.45 1.45 0 1 1 2.57-1.34l2.52 4.76-1.35-2.68a1.43 1.43 0 1 1 2.56-1.26l3.53 6.68.08-3a1.54 1.54 0 0 1 3.07.21l-.38 5.55c-.4 6.11-9.46 9.27-13.3 2.44Z"/><path d="M2.8 14.9a7 7 0 0 0 3.9 5.9M17.6 1.5a6 6 0 0 1 3.1 3"/></g></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V4q4-3 8-1t8 0v11q-4 2-8 0t-8 1"/><path d="M4 9q4-3 8-1t8 0M9 3v10m6-9v11"/></symbol>
+    <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="mapIcon" viewBox="0 0 24 24"><path d="M3 5 9 3l6 2 6-2v16l-6 2-6-2-6 2zm6-2v16m6-14v16"/></symbol>
+    <symbol id="door" viewBox="0 0 24 24"><path d="M3 21V3h11v4M3 3l7 3v15l-7-2m10-6h9l-3-3m0 6 3-3"/></symbol>
+  </svg>
+  <canvas id="world" aria-label="강남역과 주변 도로를 탐험하는 3D 게임"></canvas>
+  <div id="shade"></div>
+  <div id="hud" inert>
+    <div id="lenses" role="group" aria-label="거리 산책 카메라" hidden>
+      <button aria-pressed="true"><kbd>0</kbd>전체</button>
+      <button aria-pressed="false"><kbd>1</kbd>만복</button>
+      <button aria-pressed="false"><kbd>2</kbd>여울</button>
+      <button aria-pressed="false"><kbd>3</kbd>단비</button>
+    </div>
+    <button id="joinWalk" hidden><kbd>W</kbd> 자유롭게 걷기 <span>↗</span></button>
+    <header>
+      <div class="brand"><img src="/g.svg" alt=""><div>GANGNAM <em>CITY</em></div></div>
+      <nav>
+        <button id="time" title="낮 / 밤 전환 (N)" aria-label="낮과 밤 전환"><svg><use href="#moon"/></svg></button>
+        <button id="sound" title="소리 켜기 / 끄기 (V)" aria-label="소리"><svg><use href="#volume"/></svg></button>
+        <button id="cam" title="시점 전환 (C)" aria-label="시점 전환"><svg viewBox="0 0 24 24"><path d="M3 10a9.3 9.3 0 0 1 16.8-3L21 9m0-5v5h-5m5 5a9.3 9.3 0 0 1-16.8 3L3 15m0 5v-5h5"/><circle cx="12" cy="12" r="2.6"/></svg></button>
+        <button id="greet" hidden title="세 사람을 카메라 쪽으로 부르기 (Q)" aria-keyshortcuts="Q"><kbd>Q</kbd><svg><use href="#wave"/></svg><span>여기 봐요</span></button>
+        <button id="snap" title="여행 사진 (K)" aria-label="여행 사진 찍기" aria-keyshortcuts="K" aria-haspopup="dialog"><svg><use href="#camera"/></svg></button>
+        <button id="fullscreen" title="전체 화면" aria-label="전체 화면"><svg><use href="#full"/></svg></button>
+        <button id="pause" title="메뉴 (Esc)" aria-label="메뉴"><svg><use href="#menu"/></svg></button>
+      </nav>
+    </header>
+    <button id="race" title="타임 어택 (T)"><svg><use href="#flag"/></svg><span id="eventLabel">타임 어택</span><kbd>T</kbd></button>
+    <button id="locals" title="거리의 인물 수첩 (J)" aria-haspopup="dialog" aria-keyshortcuts="J"><svg><use href="#pin"/></svg><span aria-live="polite">거리의 인물</span><b id="found">0 / 5</b><kbd>J</kbd></button>
+    <button id="relayTimer" hidden title="5인 릴레이 진행 상황 (J)" aria-haspopup="dialog" aria-keyshortcuts="J"><svg><use href="#flag"/></svg><b></b><span></span><kbd>J</kbd></button>
+    <div id="walkTurn" aria-hidden="true" hidden><svg viewBox="0 0 40 34"><ellipse cx="20" cy="28" rx="18" ry="4"/><path d="M9 6 20 16 31 6"/></svg></div>
+    <div id="personMarker" aria-hidden="true" hidden><svg viewBox="0 0 26 18"><path d="M2 2 13 8 24 2V9L13 16 2 9Z"/></svg></div>
+    <button id="flight" hidden></button>
+    <button id="waypoint" hidden><svg id="bearing" hidden viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V3m-8 8 8-8 8 8"/></svg><span></span></button>
+    <div id="meet">
+      <button id="talk" aria-keyshortcuts="E" hidden><kbd>E</kbd><strong></strong><span id="talkAction">대화하기</span></button>
+      <button id="together" aria-keyshortcuts="Q" hidden><kbd>Q</kbd><b><span>같이 걷기</span><small id="walkGoal">11 m 이야기</small></b></button>
+    </div>
+    <div id="dialogue" hidden aria-live="polite"><div><b></b><small id="lineCount"></small></div><span></span></div>
+    <div id="onFoot"><button id="jump">점프</button><button id="run" data-key="ShiftLeft">달리기</button></div>
+    <div id="notification" role="status"></div>
+    <div id="mapPanel">
+      <button id="openMap" title="지도 열기 (M)" aria-label="지도 열기"><canvas width="484" height="316" id="mini"></canvas><kbd>M</kbd></button>
+      <div class="location"><svg><use href="#pin"/></svg><b id="street">강남대로</b><span id="district">강남역 사거리</span></div>
+    </div>
+    <div id="tips"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><i id="movement">운전</i></span><span><kbd id="brakeKey">SPACE</kbd><i id="brakeText">브레이크</i></span><span id="jumpTip"><kbd>SPACE</kbd><i>점프</i></span><span><kbd>F</kbd><i id="ride">타기</i></span><span><kbd>R</kbd><i>복귀</i></span></div>
+    <div id="gauge"><div id="dial"><span id="gear">P</span><strong id="speed">000</strong><small>KM/H</small></div><div id="meter"></div></div>
+    <div id="touch"><div><button data-key="KeyA">‹</button><button data-key="KeyD">›</button></div><div><button id="touchF"><svg><use href="#door"/></svg></button><button data-key="KeyS">▼</button><button data-key="KeyW">▲</button></div></div>
+  </div>
+  <button id="restoreHud" aria-controls="hud" aria-keyshortcuts="H"><svg><use href="#menu"/></svg>조작 표시</button>
+  <output id="perf" hidden><strong id="perfRate"></strong><span id="perfDetail"></span></output>
+  <div id="screen" hidden>
+    <section id="panel" role="dialog" aria-modal="true" aria-labelledby="heading">
+      <div class="row"><h1 id="heading"></h1>
+        <button id="fourCuts" aria-pressed="false" aria-controls="postcard" title="같은 순간을 전체와 세 사람의 시점으로 담기" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 7h14M5 12h14M5 17h14"/></svg>산책 네 컷
+        </button>
+        <button id="quote" aria-pressed="false" aria-controls="postcard" hidden>대사 담기</button><button id="close" aria-label="닫기"><svg><use href="#x"/></svg></button></div>
+      <div id="settings" hidden>
+        <div id="actions"><button id="mapAction"><svg><use href="#mapIcon"/></svg>지도 열기</button><button id="trialAction"><svg><use href="#flag"/></svg>타임 어택</button><button id="resetAction">강남역 복귀</button></div>
+        <div class="row opt"><b>차량 색상</b><div id="colors"></div></div>
+        <label class="row opt">그래픽 품질<select id="quality"><option value="auto">자동</option><option value="high">높음</option><option value="low">절전</option></select></label>
+        <div class="row opt"><b>강남 상공</b><button id="diveAction">스카이다이빙 · G</button></div>
+        <div class="row opt"><b>11번 출구</b><button id="promenade">거리 산책 · P</button></div>
+        <div class="row opt"><b>여행 사진</b><button id="photoAction">지금 장면 담기 · K</button></div>
+        <div class="row opt"><b>성능 측정</b><button id="measure">FPS 표시 · F3</button></div>
+        <div class="row opt"><b>조작법</b><button id="hideHud">화면 표시 전환 · H</button></div>
+        <div id="guide">
+          <span>이동</span><strong>WASD / 방향키</strong><span>브레이크</span><strong>Space</strong>
+          <span>점프</span><strong>Space</strong><span>대화</span><strong>E</strong>
+          <span>인사·동행</span><strong>Q</strong><span>인물 수첩</span><strong>J</strong>
+          <span>승하차</span><strong>F</strong><span>경적</span><strong>B</strong>
+          <span>둘러보기</span><strong>드래그</strong><span>달리기</span><strong>Shift</strong>
+          <span>낮과 밤</span><strong>N</strong><span>소리</span><strong>V</strong><span>시점 전환</span><strong>C</strong><span>복귀</span><strong>R</strong>
+        </div>
+        <div class="credits">지도 데이터 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 기여자</a> · ODbL 1.0 · <a download="seoul.json" href="/seoul.json">데이터</a><br>하늘과 도로 재질 · Poly Haven CC0 · <a download="credits.txt" href="/notices.txt">제작 정보</a></div>
+        <button class="primary" id="resume">계속하기</button>
+      </div>
+      <div id="journalPage" hidden>
+        <div id="journalTally"><b></b><div></div></div>
+        <p id="journalIntro"></p>
+        <div id="walkTally" hidden><strong></strong><span>같이 11m 걸으면 이야기가 열려요.</span><button id="walkPass" hidden>산책 수첩 저장 ↓</button></div>
+        <button id="relayEntry" aria-haspopup="dialog"><svg><use href="#flag"/></svg>5인 릴레이<span></span><b aria-hidden="true">›</b></button>
+        <div id="residents"></div>
+        <div id="saveTools" class="row"><span id="saveState" role="status"></span><button id="clearBook">기록 지우기</button></div>
+        <div id="resetBook" hidden>
+          <p>다섯 사람과 나눈 대화와 산책 기록을 지울까요? 차량 설정과 경주 기록은 유지됩니다.</p>
+          <div class="row"><button id="keepBook">취소</button><button id="confirmClear">대화와 산책 기록 지우기</button></div>
+        </div>
+      </div>
+      <div id="relayPage" hidden>
+        <div id="relayScore"><b></b><strong></strong><small></small></div>
+        <ol id="relayOrder" aria-label="대화 순서"></ol>
+        <p id="relayStory"></p>
+        <p id="relayHelp"></p>
+        <button id="relayPlay" class="primary"></button>
+        <div class="row" id="relayActions"><button id="relayPhoto">기록 사진 보기</button><button id="relayLeave"></button></div>
+      </div>
+      <div id="photoPage" hidden>
+        <canvas id="postcard" aria-label="현재 플레이 장면을 담은 여행 사진"></canvas>
+        <div id="lightSplit" hidden>
+          <svg aria-hidden="true"><use href="#sun"/></svg>
+          <input id="splitAmount" type="range" min="0" max="100" value="50" aria-label="사진에서 낮이 차지하는 비율">
+          <svg aria-hidden="true"><use href="#moon"/></svg>
+        </div>
+        <div class="row">
+          <button id="photoBack">계속하기</button>
+          <button id="photoMix" aria-controls="lightSplit" aria-pressed="false" hidden>낮과 밤</button>
+          <button id="photoSave">사진 저장</button>
+        </div>
+        <small id="photoInfo" role="status"></small>
+      </div>
+      <div id="mapPage" hidden><canvas id="map" width="1400" height="1200"></canvas>
+        <div class="row"><span>지도를 눌러 목적지를 표시하세요.</span><button id="clearGoal">목적지 해제</button></div>
+      </div>
+      <div id="racePage" hidden>
+        <div id="raceIntro">
+          <p>강남역에서 출발해 신논현역과 역삼로에서 한 번씩 유턴하세요. 표식 8개를 차례로 통과하면 완주 기록과 사진이 나옵니다.</p>
+          <div class="row opt">코스 길이<b>약 2.6 km</b></div>
+        </div>
+        <div id="raceFinish" hidden>
+          <div id="raceTime" role="status"><b></b><strong></strong><small></small></div>
+          <ol id="raceSplits" aria-label="구간별 소요 시간">
+            <li>신논현역<b></b></li><li>역삼로<b></b></li><li>강남역<b></b></li>
+          </ol>
+        </div>
+        <div class="row opt">내 최고 기록<b id="record"></b></div>
+        <button class="primary" id="startRace">출발하기</button>
+        <div class="row" id="raceActions" hidden><button id="racePhoto">기록 사진 보기</button><button id="raceResume">계속 운전하기</button></div>
+      </div>
+    </section>
+  </div>
+  <div id="loader">
+    <img class="arrival" src="/arrival.jpg" alt="" fetchpriority="high">
+    <div class="station"><strong>11</strong> 강남역 <span>Gangnam</span></div>
+    <div class="arrival-title">
+      <b>GANGNAM <em>CITY</em></b>
+      <p>11m를 함께 걸으면 그 사람의 이야기가 열립니다.</p>
+    </div>
+    <div class="arrival-keys">
+      <span><kbd>W</kbd> 걷기</span><span><kbd>E</kbd> 대화</span><span><kbd>Q</kbd> 같이 걷기</span>
+    </div>
+    <div class="arrival-touch">▲로 다가가 대화한 뒤 ‘같이 걷기’를 누르세요.</div>
+    <button type="button" id="retry" aria-describedby="progress" hidden>다시 시도</button>
+    <i aria-hidden="true"></i>
+    <p id="progress" role="status">강남역 지도를 읽는 중</p>
+    <small>지도 © OpenStreetMap 기여자</small>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

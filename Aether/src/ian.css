@@ -1,0 +1,84 @@
+#tales{width:min(430px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 28px);padding:14px 22px 10px;border:1px solid #d1b77c70;border-radius:12px;color:#fff3d6;background:linear-gradient(#1a312b,#10231f);box-shadow:0 14px 50px #08110969;overscroll-behavior:contain;word-break:keep-all}
+#tales::backdrop{background:#0e1b15ab;backdrop-filter:blur(2px)}
+#tales header{display:flex;justify-content:space-between;align-items:center}
+#tales h2{font:650 25px var(--serif);margin:0}
+#tales button{display:flex;align-items:center;text-align:left}
+#tales header button{width:44px;height:44px;justify-content:center;margin-right:-10px}
+#tales svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;width:19px;height:19px;flex:none}
+#tales p{font-size:14px;color:#c9d2c5;line-height:1.65;margin:6px 0 22px}
+#tales [data-tale]{width:100%;gap:15px;border-top:1px solid #e9e0c024;padding:19px 0;font-size:14px;color:#dde7df}
+#tales [data-tale]:hover span,#tales [data-tale]:hover b{color:#fff}
+#tales span{flex:1}
+#tales b{display:block;font:600 19px/1.5 var(--serif);color:#f6d89d;margin-bottom:4px}
+#tales canvas{width:66px;height:66px;flex:none;background:radial-gradient(#c4a676,#634b32);border:1px solid #cbad7880;border-radius:50%}
+#tales [data-tale=mir] canvas{background:radial-gradient(#998a7d,#584c53)}
+#tales [data-tale=eunwoo] canvas{background:radial-gradient(#b9be91,#50543b)}
+#tales [data-tale] svg{color:#eccb97}
+#hud .storyLinks.storyLinks button[data-act=tales]{white-space:nowrap;gap:7px;padding:0 13px;min-height:34px}
+#roads[data-story=ian] .wash{background:linear-gradient(180deg,#0b1917fa 0%,#11221c90 12%,transparent 30%,transparent 47%,#0d2019cf 72%,#081915fc 96%)}
+#roads[data-story=ian] .roadContent .ianQuestion{max-width:26em;margin:auto;font:600 clamp(17px,2.3vw,24px)/1.58 var(--serif)}
+#roads[data-story=ian] .roadNote{word-break:keep-all;text-wrap:balance}
+#roads[data-story=ian] [data-ian=hint]{color:#ffe3a9;font-size:14px;margin:0 auto;min-height:36px;padding:0 19px;text-decoration:underline;text-underline-offset:4px}
+#roads[data-scene=ian-guess] .roadActions button{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:12px;row-gap:0;justify-content:center;justify-items:start;align-items:center}
+#roads[data-scene=ian-guess] .roadActions b{font:650 18px/1.2 var(--serif);white-space:nowrap}
+#roads[data-scene=ian-guess] .roadActions canvas{width:48px;aspect-ratio:1;border-radius:50%;grid-row:1/3;border:1px solid #ba976b}
+#roads[data-scene=ian-guess] .roadActions button span{white-space:nowrap;color:#efe5cd}
+#roads[data-scene=ian-guess] h3{margin-bottom:0}
+#roads[data-story=ian] .roadActions button span{display:block;font:500 13px/1.3 var(--font);opacity:.93}
+#roads[data-story=ian] button:is([data-ian=grant],[data-ian=trial]){flex-direction:column;gap:4px;padding:10px 4px}
+#roads[data-story=ian] .roadActions button:is([data-ian=grant],[data-ian=share]){color:#1a2820;background:#f5d095;border-color:#fff0cf}
+#roads[data-story=ian] button[data-ian=trial]{background:#492d29ee;border-color:#e4a18e99}
+#roads[data-story=ian] .roadActions button:hover{filter:brightness(1.12)}
+#roads[data-story=ian] button[data-ian=reveal]{background:#122822dd;color:#fce9bc;border-color:#d8c09880}
+#roads[data-story=ian] button[data-ian=reveal] svg{color:inherit}
+#roads .ianKin{display:flex;justify-content:center;margin:auto;max-width:480px}
+#roads .ianKin section{min-width:0;flex:1}
+#roads .ianKin section+section{border-left:1px solid #cebc9877}
+#roads .ianKin section div{display:flex;justify-content:center;gap:clamp(14px,4vw,40px);margin-top:8px}
+#roads .ianKin span{display:flex;flex-direction:column;align-items:center}
+#roads .ianKin b{font-size:19px;margin-top:3px}
+#roads .ianKin canvas{width:clamp(44px,14vw,68px);aspect-ratio:1;border-radius:50%;border:1px solid #dab576a1;background:#192d268c}
+#roads .ianKin span small{color:#e5e5d9;font-size:12px}
+@media(max-width:555px){
+ #roads[data-story=ian] .roadActions button span{font-size:11px}
+ #roads[data-story=ian] .roadScene{gap:11px}
+ #roads .ianKin b{font-size:16px}
+ #roads .ianKin small{font-size:12px}
+}
+@media(max-width:365px),(max-height:525px){
+ #tales{padding:9px 14px}
+ #tales h2{font-size:21px}
+ #tales [data-tale]{gap:9px;font-size:12px;padding:11px 0}
+ #tales b{font-size:16px;margin:0}
+ #tales canvas{width:49px;height:49px}
+ #tales p{font-size:12px;margin:0 0 10px}
+ #hud .storyLinks.storyLinks button[data-act=tales]{gap:4px;padding-inline:7px}
+}
+@media(max-height:650px){
+ #roads[data-scene=ian-guess] .roadActions button{column-gap:5px;padding:3px}
+ #roads[data-scene=ian-guess] .roadActions b{font-size:15px}
+ #roads[data-scene=ian-guess] .roadActions canvas{width:36px}
+ #roads[data-story=ian] [data-ian=hint]{min-height:30px;font-size:12px}
+ #roads[data-story=ian] .roadScene{gap:6px;bottom:max(9px,env(safe-area-inset-bottom))}
+ #roads[data-story=ian] .roadLine{min-height:50px}
+ #roads[data-story=ian] .roadActions button{min-height:42px;font-size:13px}
+ #roads[data-story=ian] .roadNote{font-size:11px}
+ #roads .ianKin section div{margin-top:3px}
+ #roads .ianKin canvas{width:40px}
+ #roads .ianKin b{font-size:15px;margin:0}
+ #roads .ianKin small,#roads .ianKin span small{font-size:11px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #roads[data-story=ian] .wash{background:linear-gradient(180deg,#0a1715d6,transparent 30%),linear-gradient(90deg,transparent 37%,#14221d 56%)}
+ #roads[data-story=ian] .roadScene{bottom:auto;top:56%}
+ #roads[data-story=ian] .roadContent .ianQuestion{font-size:14px;line-height:1.4}
+ #roads[data-story=ian] .roadActions button{padding:5px 2px;gap:1px;min-height:38px}
+ #roads[data-scene=ian-end] .roadActions,#roads[data-scene=ian-guess] .roadActions{flex-wrap:nowrap}
+ #roads .ianKin section div{gap:11px}
+ #roads[data-story=ian] .roadNote{font-size:11px}
+}
+@media(max-height:355px) and (orientation:landscape){
+ #tales p{display:none}
+ #roads[data-story=ian] .roadScene{gap:4px}
+ #roads[data-story=ian] .roadActions button{min-height:34px}
+}

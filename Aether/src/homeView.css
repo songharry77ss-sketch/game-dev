@@ -1,0 +1,43 @@
+#household .homeInfo{font-size:12px;color:#d3d7c9;margin:0 0 12px}
+#household .choiceHint{float:right;color:#c6c4ad}
+#household .homeChoices{position:relative;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:4px 0 6px}
+#household .homeChoices button{flex:1 0 117px;min-width:0;min-height:48px;padding:5px 7px;text-align:left;border-bottom:2px solid transparent;background:#ffffff09;line-height:1.5}
+#household .homeChoices button[aria-pressed=true]{border-color:#e4c185;background:#efcb7c16;color:#ffdea0}
+#household .homeChoices button:focus-visible{outline:2px solid #ffefbd;outline-offset:-2px}
+#household .homeChoices b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}
+#household .homeChoices span{font-size:12px;font-weight:400}
+#household .homeHead{gap:10px;margin:-12px 0 4px}
+#household .homeThumb{width:105px;height:auto;margin-left:-9px;flex:none;background:transparent;border:none;image-rendering:auto;filter:drop-shadow(0 3px 4px #0004)}
+#household .homeHead div,#household .member span{min-width:0}
+#household .homeHead .tiny{min-height:42px}
+#household .homeWork{display:grid;gap:10px;margin-bottom:12px}
+#household .homeWork .lifeRow{padding:0;border:none}
+#household .homeWork .lifeRow b{font-size:14px;font-weight:700;color:#ffe2ae}
+#household .homeWork progress{display:block;appearance:none;border:none;background:#ecdfbf30;border-radius:4px;overflow:hidden;height:5px;width:100%;color:#e6bb78}
+#household .homeWork progress::-webkit-progress-bar{background:transparent}
+#household .homeWork progress::-webkit-progress-value{background:#e6bb78}
+#household .homeWork progress::-moz-progress-bar{background:#e6bb78}
+#household .homeActive{color:#b7dfc0;font-size:13px;overflow-wrap:anywhere}
+#household .homeWork .action{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;min-height:44px}
+#household .member{min-height:50px}
+#tracker .lotWatch span>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tracker .lotWatch span{min-width:0}
+#tracker .lotWatch .homeThumb{width:67px;height:auto;margin:-6px -6px -3px -9px}
+#tracker .lotWatch~[data-act="stopWatch"]{padding:8px;min-height:40px;flex:none}
+#tracker .followBuilder{display:grid;justify-items:center;align-content:center;gap:3px;flex:none;min-height:44px;padding:5px 8px;background:#efcb7c1c;color:var(--gold);border-radius:4px;font-size:12px;font-weight:700;white-space:nowrap}
+#tracker .followBuilder svg{color:inherit}
+#tracker:has(.followBuilder) .lotWatch{min-width:0}
+@media(max-width:600px),(max-height:475px){
+ #household .homeThumb{width:74px;margin-left:-5px}
+ #household .homeHead{gap:7px;margin-top:-4px}
+ #tracker .lotWatch .homeThumb{width:46px}
+ #tracker .lotWatch b{font-size:14px}
+ #tracker .lotWatch span{max-width:40vw}
+ #tracker:has(.followBuilder){gap:5px;padding-inline:7px}
+ #tracker .followBuilder{padding-inline:6px;font-size:11px}
+}
+@media(max-width:359px){
+ #household .homeThumb{width:59px}
+ #household .homeHead b{font-size:15px}
+ #tracker .lotWatch .homeThumb{display:none}
+}

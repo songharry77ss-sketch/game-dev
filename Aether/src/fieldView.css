@@ -1,0 +1,39 @@
+#household .fieldWork{border-block:1px solid #ffefc92d;padding:7px 0 12px;margin:14px 0 2px}
+#household .plotLink{display:flex;align-items:center;width:100%;gap:7px;padding:2px 0 6px;text-align:left}
+#household .plotLink span{flex:1;min-width:0;overflow-wrap:anywhere}
+#household .plotLink b{font-size:14px;color:#eee9d8}
+#household .plotLink small{display:block;line-height:1.5}
+#household .plotLink em{font-size:12px;white-space:nowrap;color:#fee09e;font-style:normal}
+#household .plotLink svg{width:14px;flex:none;color:#fee09e}
+#household .plotLink .crop{background:none;border:none;width:78px;height:auto;image-rendering:auto}
+#household .plantOrder{width:100%;background:#315445;color:#e4f5c7;min-height:44px;white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
+#household .plantOrder svg{width:18px;color:#c4e595;flex:none}
+#household .harvestPair{width:100%;padding:10px 3px 0;display:flex;align-items:center;gap:8px;text-align:left;line-height:1.5}
+#household .harvestPair .portrait{width:36px;height:36px;flex:none;border:1px solid #917850;border-radius:50%;background:#293a34}
+#household .harvestPair .portrait+.portrait{margin-left:-16px}
+#household .harvestPair span{flex:1;min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+#household .harvestPair b{font-size:13px;color:#ffe1a2}
+#household .harvestPair small{display:block;font-size:12px}
+#household .harvestPair svg{width:14px;flex:none;color:#ffe1a2}
+#tracker:has(.fieldWatch){gap:7px;padding:8px 8px 8px 11px;border-color:#bfdf8c}
+#tracker .fieldWatch{min-height:47px;gap:5px;min-width:0}
+#tracker .fieldWatch .crop{width:61px;flex:none;margin-left:-5px}
+#tracker .fieldWatch span{min-width:0}
+#tracker .fieldWatch span>*{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#tracker .fieldWatch .weather{color:#adddec}
+#tracker .fieldNext{background:#36503a;color:#e1f4ba;padding:8px 9px;border-radius:4px;min-height:44px;font-size:13px;font-weight:700;white-space:nowrap;flex:none}
+#tracker .fieldNext small{display:block;color:#efdeb2;font-size:11px}
+#tracker .fieldNext:has(small){background:#265055;color:#cdf4fa}
+#tracker .fieldNext+button{min-height:40px;padding:5px;flex:none}
+@media(max-width:700px),(max-height:460px){
+ #tracker:has(.fieldWatch){gap:5px;max-width:calc(100% - 85px);padding:6px 5px 6px 8px}
+ #tracker .fieldWatch .crop{width:39px}
+ #tracker .fieldWatch b{font-size:14px}
+ #tracker .fieldWatch small{font-size:11px}
+ #tracker .fieldNext{padding:6px 8px;font-size:12px}
+}
+@media(max-width:389px),(max-height:420px){
+ #tracker .fieldWatch .crop{display:none}
+ #household .plotLink .crop{width:57px}
+ #household .plotLink b{font-size:13px}
+}

@@ -1,0 +1,76 @@
+# Local dependencies, secrets and user profiles
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+*.cpuprofile
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db
+*.pem
+*.pfx
+*.key
+*.keystore
+*.jks
+*.sav
+*.gguf
+*.zip
+*.exe
+*.dll
+*.mp4
+*.webm
+*.user
+*.local
+*.sqlite*
+*.db
+.profile/
+profile/
+.vscode/
+.idea/
+/다른 PC로 옮기기/
+# Gangnam generated output and raw map with contributor metadata
+/marketing/
+/release/
+/강남 드라이브.html
+/강남 그래픽 비교.html
+/게임 개발실.html
+/tools/*
+!/tools/*.mjs
+!/tools/*.js
+!/tools/*.py
+!/tools/*.md
+!/tools/match-page.html
+!/tools/lamp-test/
+/tools/lamp-test/*
+!/tools/lamp-test/local-lights.js
+!/tools/race-route/
+/tools/race-route/*
+!/tools/race-route/*.mjs
+!/tools/race-route/*.md
+# Aether
+/Aether/runtime/
+/Aether/studio/
+/Aether/publish/
+/Aether/publish02/
+/Aether/preview/
+/Aether/야간 작업.md
+/Aether/에테르 섬.html
+/Aether/classic/*.html
+!/Aether/classic/index.html
+# Ithaca
+/Ithaca/Builds/
+/Ithaca/Previous/
+/Ithaca/Review-*/
+/Ithaca/Press/
+/Ithaca/Windows/
+/Ithaca/Final-Playtest.html
+/Ithaca/Troy-3D.html
+/Ithaca/Ithaca.html
+# MIRA
+/Glassroom/check/
+/Glassroom/desktop/.build/
+/Glassroom/MIRA.html

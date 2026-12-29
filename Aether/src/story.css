@@ -1,0 +1,44 @@
+#layer .panel .storyAction{display:flex;align-items:center;gap:10px;justify-content:space-between;width:100%;min-height:45px;padding:8px 0;border-block:1px solid var(--line);font-size:14px;text-align:left}
+#layer .storyAction span{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#efe9dc}
+#layer .storyAction b{display:flex;align-items:center;gap:4px;white-space:nowrap;color:#f5cc89}
+#layer .storyAction svg{width:14px;height:14px}
+#layer #shared{font-size:15px}
+#shared .pairHeads{display:grid;grid-template-columns:minmax(0,1fr) minmax(84px,1.15fr) minmax(0,1fr);gap:3px;align-items:center;padding:10px 0 18px}
+#shared .subject{display:grid;gap:4px;justify-items:center;padding:2px;min-width:0}
+#layer #shared .subject .portrait{width:clamp(55px,17vw,82px);height:auto;aspect-ratio:1;border-radius:50%;margin:0 auto 6px}
+#shared .subject strong{font:600 19px/1.35 var(--serif);max-width:100%;overflow-wrap:anywhere;color:#ffebc7}
+#shared .related{width:100%;text-align:center;color:var(--mint);font-size:13px;line-height:1.45;word-break:keep-all}
+#shared .related:before,#shared .related:after{content:"";display:block;width:48%;height:1px;margin:9px auto;background:linear-gradient(90deg,transparent,#e6c28f,transparent)}
+#layer #shared .pairStart{display:flex;align-items:center;width:100%;gap:8px;justify-content:center;min-height:44px}
+#layer #shared .pairStart svg{width:19px;height:19px}
+#layer #shared .chooseStory{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}
+#shared .chooseStory select{font-size:14px;min-width:0;max-width:68%;height:38px}
+#shared .milestones{list-style:none;padding:0;margin:25px 0 0 5px}
+#shared .milestones li{border-left:1px solid #789b8199;position:relative;padding:0 0 18px 20px}
+#shared .milestones li:last-child{border-color:transparent}
+#shared .milestones li:before{content:"";position:absolute;top:5px;left:-5px;width:7px;height:7px;background:#233b30;border-radius:50%;border:1px solid #abcfb5;box-shadow:0 0 0 3px #14221e}
+#shared .milestones li:first-child:before,#shared .milestones li:is([data-kind=kept],[data-kind=marry],[data-kind=birth]):before{background:#f1cd83;border-color:#f1cd83}
+#shared .milestones li>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#shared .milestones b{font-weight:650;color:#efd39a}
+#layer #shared .milestones p{color:#d9e2d8;margin:6px 0 0;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+#shared .milestones small{white-space:nowrap}
+#layer #shared .milestones [data-kind=promise] p{font:600 16px/1.65 var(--serif);color:#f8e5bd}
+#layer #shared .nextGeneration{color:var(--mint);display:inline-flex;gap:4px;align-items:center;font-size:14px;font-weight:600;padding:9px 6px 6px 0}
+#layer #shared .nextGeneration svg{width:15px;height:15px}
+#witness .sceneActions{position:absolute;top:var(--top);left:50%;display:flex;align-items:center;gap:9px;transform:translateX(-50%);white-space:nowrap}
+#witness .sceneActions button{position:static;transform:none}
+#witness .familyGate{height:43px;color:#d5edda;display:flex;align-items:center;font:600 16px var(--serif);gap:5px;padding:0 9px}
+#witness .familyGate svg{width:15px;height:15px}
+@media(max-width:360px){
+ #witness .sceneActions:has(.familyGate:not([hidden])) button{padding-inline:6px;gap:2px}
+ #witness .sceneActions:has(.familyGate:not([hidden])) .storyGate svg{display:none}
+}
+#witness .storyGate{height:43px;color:#ede9dc;display:flex;align-items:center;font:600 16px var(--serif);gap:7px;padding:0 10px}
+#witness .storyGate svg{width:18px;height:18px}
+@media(max-width:815px){
+ #witness .sceneActions{top:calc(var(--top) + 42px);left:var(--left);transform:none;gap:7px}
+ #witness .sceneActions button{gap:4px;padding:0 9px;height:35px;font:600 12px var(--font);background:#0b171cbf;border-radius:4px}
+ #witness .storyGate svg{width:15px}
+ #layer #shared .subject strong{font-size:16px}
+ #layer .panel .storyAction{font-size:13px}
+}

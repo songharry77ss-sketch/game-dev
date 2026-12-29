@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>첫 전투부터 출항까지 · 이타카로의 귀환</title>
+<style>
+:root{color-scheme:dark;--gold:#efcc8e;--sea:#08141f;--line:#293d49}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sea);color:#fff7e6;font:16px/1.6 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+main{width:min(94vw,1460px);margin:auto;padding:3vh 0}section,nav,header,footer,.tools{display:flex;gap:12px;align-items:center}
+header{justify-content:space-between;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+h1,h2,p,figure{margin:0}h1{font:normal clamp(22px,2.1vw,30px)/1.3 Batang,serif}h2{font-size:clamp(23px,2.2vw,30px);line-height:1.4}
+em,small{font:normal 14px/1.5 Georgia,serif;letter-spacing:.13em;color:var(--gold)}
+em{font-family:inherit;letter-spacing:0}
+nav{gap:5px;flex-wrap:wrap;padding:14px 0 18px}button,a{font:inherit;border:0;color:#c5d6df;background:none;cursor:pointer;text-decoration:none}
+button{font-size:14px;padding:8px 12px;border:1px solid transparent}
+button[aria-pressed=true]{border-color:#b09b70;color:var(--gold);background:#433f312d}
+button:hover,a:hover{color:white;background:#203543}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold)}
+section{align-items:stretch;gap:clamp(18px,3vw,46px)}
+figure{width:73%}
+img{width:100%;aspect-ratio:16/9;display:block;height:auto;object-fit:contain;background:#132637}
+figcaption{color:#98aebb;font-size:13px;padding-top:10px}
+article{flex:1;align-self:center;padding-bottom:15px}
+h2{margin:13px 0}p{line-height:1.85;color:#d3dfe6}
+#keys{margin:18px 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+kbd{font-weight:600;font-size:16px;font-family:inherit;display:inline-block;color:var(--gold);background:#07101a;border:1px solid #c8a771;border-bottom-width:3px;padding:3px 11px}
+#note{font-size:14px;border-top:1px solid var(--line);padding-top:16px;color:#b7c8d2}
+footer{border-top:1px solid var(--line);margin-top:18px;padding-top:16px;justify-content:space-between;flex-wrap:wrap}
+footer a{font-size:14px;color:var(--gold)}
+#right{background:var(--gold);color:#131b23;padding-inline:20px}
+@media(max-width:980px){section{flex-direction:column}figure,article{width:100%}article{padding:0}main{width:91vw}nav{gap:3px}button{padding:6px 9px}p{line-height:1.7}}
+</style>
+<main>
+<header><div><small>RETURN TO ITHACA</small><h1>첫 전투부터 출항까지</h1></div>
+<div class="tools" aria-label="조작 방법"><button id="keysMode" aria-pressed="true">키보드와 마우스</button><button id="padMode" aria-pressed="false">게임패드</button></div></header>
+<nav aria-label="구간 선택"></nav>
+<section><figure><a id="full" target="_blank" rel="noopener"><img id="picture" alt=""></a><figcaption>Windows판 조작 시험에서 저장한 화면입니다. 사진을 누르면 원본 크기로 볼 수 있습니다.</figcaption></figure>
+<article aria-live="polite"><small id="index"></small><h2 id="step"></h2><p id="task"></p><div id="keys"></div><p id="note"></p></article></section>
+<footer><a href="Play-KO.txt">전체 조작표 보기 ↗</a><div class="tools"><button id="left">← 이전</button><button id="right">다음 →</button></div></footer>
+</main>
+<script>
+const pages=[
+ ['시작','Title','다몬을 찾아 해변으로','처음이라면 일반 난도로 여정을 시작하세요. 이야기부터 보고 싶을 때와 곧장 전투를 연습하고 싶을 때의 버튼이 다릅니다.','Enter','A','이야기를 건너뛰려면 타이틀에서 B를 누르세요. V로 난도를 바꿀 수 있습니다.','전투로 바로 가려면 타이틀에서 Y를 누르세요. X로 난도를 바꿀 수 있습니다.'],
+ ['전투','Arrival','먼저 한 명에게 접근하세요','검이 닿을 거리까지 다가가 세 번에 나눠 베세요. 적이 방패를 들면 강공격을 한 번 섞으세요.','W|좌클릭 × 3','왼쪽 스틱|X × 3','강공격은 Q, 대상 고정 전환은 Tab입니다. 기력이 모자라면 잠시 공격을 쉬세요.','강공격은 Y, 대상 고정 전환은 오른쪽 스틱 누르기입니다. 기력이 모자라면 잠시 공격을 쉬세요.'],
+ ['연속 베기','Chain','세 번 누른 뒤 칼끝을 보세요','일반 난도에서 첫 상대에게 가까이 가면 연속 베기 표시가 뜹니다. 세 번 빠르게 눌러 보세요. 금색은 시작한 검격, 하늘색은 미리 입력한 검격입니다.','좌클릭 × 3','X × 3','검이 닿기 전에 다음 동작을 입력해도 됩니다. 우클릭이나 Space로 남은 입력을 취소할 수 있습니다.','사진은 마우스 연습 장면입니다. 검이 닿기 전에 다음 동작을 입력해도 됩니다. LB나 B로 남은 입력을 취소할 수 있습니다.'],
+ ['쳐내기','Guard','칼끝이 번쩍일 때','적 머리 위에 ‘방어 준비’가 먼저 뜹니다. 붉은색 ‘지금 방어’로 바뀌는 순간 방어를 짧게 누르세요.','우클릭','LB','화면은 패드로 연습한 장면입니다. 우클릭을 미리 눌러 유지하면 기력을 써서 막습니다.','LB를 미리 눌러 유지하면 기력을 써서 막습니다.'],
+ ['반격','MouseParry','빈틈이 보이면 한 번만','검을 쳐내면 파수병이 방패를 내립니다. 머리 위 금빛 막대가 남았을 때 강공격을 한 번 누르세요.','우클릭|Q','LB|Y','‘쳐내기 성공’이 뜨는 순간 Q를 바로 눌러도 자세가 돌아오면 반격합니다.','‘쳐내기 성공’이 뜨는 순간 Y를 바로 눌러도 자세가 돌아오면 반격합니다.'],
+ ['재도전','Defeat','다시 일어날 때','쓰러지면 다시 싸우기 안내가 뜰 때까지 기다리세요. 파수병 둘과 선장의 체력이 모두 회복된 상태로 돌아옵니다.','R','A','칼을 피할 때는 이동 방향과 Space를 함께 누르세요.','칼을 피할 때는 왼쪽 스틱을 기울이며 B를 누르세요.'],
+ ['신호','OneKnock','살아 있다면 두 번','잔해 옆에서 방패가 두 번 반짝입니다. 다몬에게 다가가 신호에 답하세요. 아래 금빛 막대가 절반 차면 한 번 더 누르세요.','E|E','A|A','버튼을 누른 채 기다리면 두 번째 신호가 나가지 않습니다. 한 번 뗐다가 다시 누르세요.','사진의 E는 키보드 안내입니다. 패드에서는 A를 눌렀다가 손을 떼고 다시 누르세요.'],
+ ['구출','Rescue','다리를 누르는 돛대','다몬의 대사가 뜨면 방패를 두드리던 손을 떼고 다시 길게 눌러 밧줄을 자르세요. 아래 막대가 끝까지 차면 다몬이 일어납니다.','E 길게','A 길게','사진은 한 번 누르기를 켠 상태입니다. 기본은 길게 누르기입니다. Esc를 누르고 T로 바꿉니다.','사진은 한 번 누르기를 켠 상태입니다. 기본은 길게 누르기입니다. Start를 누르고 X로 바꿉니다.'],
+ ['길 찾기','TurnBack','배가 보이지 않을 때','화면 가장자리의 금빛 화살표 쪽으로 시점을 돌리세요. 승선 표시가 배 위에 오면 그쪽으로 걸어가세요.','마우스로 회전|W','오른쪽 스틱|왼쪽 스틱','사진에서는 배가 왼쪽 뒤에 있습니다. 마우스를 왼쪽으로 움직여 보세요. 다몬을 찾을 때도 이 표시가 나타납니다.','사진에서는 배가 왼쪽 뒤에 있습니다. 오른쪽 스틱을 왼쪽으로 기울이세요. 다몬을 찾을 때도 이 표시가 나타납니다.'],
+ ['승선','Cast','다몬과 함께 배로','승선 표시가 나타나면 배로 가세요. 다몬이 따라와야 밧줄을 끊을 수 있습니다.','W A S D|E 길게','왼쪽 스틱|A 길게','한 번 누르기를 켰다면 E를 한 번만 누르세요.','한 번 누르기를 켰다면 A를 한 번만 누르세요.'],
+ ['항해','Sail','두 횃불 사이를 지나세요','왼쪽으로 짧게 조타하세요. 왼쪽 위 흰 선이 금색 구간 안에 들면 손을 떼세요. 다음 물길로 금색 구간이 옮겨 갈 때까지 직진합니다. 암초에 걸리면 다몬이 도와줍니다.','A / D','왼쪽 스틱','항해가 빠르면 Esc를 누르고 F로 속도를 절반으로 낮추세요.','항해가 빠르면 Start를 누르고 Y로 속도를 절반으로 낮추세요.'],
+ ['설정','KeysMenu','전투를 멈추고 익히세요','일시 정지 화면 위쪽은 플레이 중 조작입니다. 아래 설정에서 화면 흔들림이나 소리, 화질을 바꿀 수 있습니다.','Esc','Start','C로 카메라 진동을 바꾸고 F3으로 성능을 표시합니다. 마우스로 해당 설정을 눌러도 됩니다.','오른쪽 스틱을 누르면 카메라 진동, 왼쪽 스틱을 누르면 성능 표시를 바꿉니다.'],
+ ['나가기','Leave','진행 중인 구간을 떠날 때','타이틀로 돌아가거나 게임을 끝내기 전에 확인창이 뜹니다. 실수로 열었다면 취소한 다음 멈춘 자리에서 계속하세요.','Esc|R|Enter','Start|B|A','타이틀로 돌아갈 때 쓰는 순서입니다. 종료하려면 R 대신 아래 방향키를 누르세요. 확인창은 Esc로 닫습니다.','타이틀로 돌아갈 때 쓰는 순서입니다. 종료하려면 B 대신 십자키 아래를 누르세요. 확인창은 B로 닫습니다.'],
+ ['이어하기','Chapters','원하는 구간부터 다시','전투, 구출, 호위, 항해가 시작될 때 구간이 열립니다. 타이틀에서 이미 열린 구간을 고르고 이어하기를 누르세요.','← / →|G','십자키 좌우|B','선택한 구간의 처음부터 시작합니다. 전투 중의 위치와 체력은 저장되지 않습니다.','선택한 구간의 처음부터 시작합니다. 전투 중의 위치와 체력은 저장되지 않습니다.']
+]
+const by=id=>document.getElementById(id)
+const padFrames={MouseParry:'PadParry',KeysMenu:'PadMenu'}
+let pad=false,current=0
+const nav=pages.map((p,i)=>{
+ const b=document.createElement('button');b.textContent=p[0];b.onclick=()=>go(i)
+ document.querySelector('nav').append(b);return b
+})
+function go(n){
+ current=(n+pages.length)%pages.length
+ const p=pages[current],frame=pad?padFrames[p[1]]||p[1]:p[1]
+ nav.forEach((b,i)=>b.setAttribute('aria-pressed',i===current))
+ by('keysMode').setAttribute('aria-pressed',!pad);by('padMode').setAttribute('aria-pressed',pad)
+ by('full').href=by('picture').src='Guide/'+frame+'.png'
+ by('picture').alt=p[0]+' 안내가 표시된 Windows 플레이 화면'
+ by('index').textContent=String(current+1).padStart(2,'0')+' / '+pages.length
+ by('step').textContent=p[2];by('task').textContent=p[3];by('note').textContent=p[pad?7:6]
+ by('keys').replaceChildren()
+ for(const key of p[pad?5:4].split('|')){
+   const k=document.createElement('kbd');k.textContent=key
+   if(by('keys').children.length)by('keys').append('→')
+   by('keys').append(k)
+ }
+ by('right').textContent=current===pages.length-1?'처음부터 ↺':'다음 →'
+}
+by('left').onclick=()=>go(current-1);by('right').onclick=()=>go(current+1)
+by('keysMode').onclick=()=>{pad=false;go(current)}
+by('padMode').onclick=()=>{pad=true;go(current)}
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(current+(e.key==='ArrowLeft'?-1:1))}
+})
+go(0)
+</script>
+</html>

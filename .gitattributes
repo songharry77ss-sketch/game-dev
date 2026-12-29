@@ -1,0 +1,16 @@
+* text=auto
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.js text eol=lf
+*.py text eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
+*.hdr binary
+*.mp3 binary
+*.wav binary
+*.dat binary
+*.bytes binary

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1a15">
+<title>에테르 섬 · 신의 손길</title>
+<link rel="icon" href="dist/aether-192.png">
+<style>
+:root{color-scheme:dark;--page:min(1180px,89vw);--ivory:#fff6df;--gold:#f8d394;--paper:#f5ecd9;--ink:#1b352d}
+*{box-sizing:border-box}
+body{margin:0;background:#0a1a15;color:var(--ivory);font:16px/1.75 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,figure,blockquote{margin:0}
+h1,h2,blockquote,.era strong{font-family:Batang,"Nanum Myeongjo",serif}
+h2{font-size:clamp(27px,3.4vw,42px);line-height:1.34;letter-spacing:-.048em}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+button,summary{font:inherit;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ed902b;outline-offset:4px}
+button,nav a,.action{min-height:46px;display:inline-flex;align-items:center;justify-content:center}
+button{background:none;border:0}
+.wrap{width:var(--page);margin:auto}
+.hero{position:relative;isolation:isolate;min-height:clamp(570px,85svh,860px);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;background:#0c211b}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,16,13,.86),rgba(9,20,15,.58) 31%,transparent 70%),linear-gradient(#09150edd,transparent 21%,transparent 65%,#061512e0 96%,#0a1a15);z-index:-1}
+nav{display:flex;align-items:center;gap:clamp(16px,3vw,44px);padding:20px 0;border-bottom:1px solid #fff3d440;font-size:14px}
+nav a{font-weight:bold;text-shadow:0 1px 4px #000;text-decoration:none}
+nav a:hover,.gallery a:hover{color:var(--gold);text-decoration:underline}
+.seal{display:flex;align-items:center;gap:12px;margin-right:auto;letter-spacing:.1em;color:var(--gold)}
+.seal img{border-radius:50%;width:39px;height:39px}
+.intro{padding:68px 0 52px;text-shadow:0 2px 10px #0008}
+.intro h1{font-size:clamp(64px,8.8vw,120px);font-weight:normal;line-height:1.12;letter-spacing:-.078em;margin-left:-.045em}
+.intro p{margin:19px 0 28px;font-size:clamp(16px,1.55vw,20px);line-height:1.65}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.action{padding:11px 24px;line-height:1.5;text-decoration:none;letter-spacing:-.035em;border-radius:3px;font-weight:bold;text-shadow:none;border:1px solid transparent;min-height:52px}
+.gold{background:#f4d296;color:#19281d;gap:22px}
+.gold:hover{background:#ffecbe}
+.clear{border-color:#e6d5b1a8;background:#091f1ab8}
+.clear:hover{border-color:var(--gold);background:#0b211c}
+.era{display:flex;align-items:center;gap:16px;padding:10px 0 31px}
+.era small{color:var(--gold);letter-spacing:.09em}
+.line{flex:1;display:flex;gap:5px}
+.line i{height:2px;background:#ffefcb66;flex:1}
+.line i.active{background:var(--gold)}
+.era strong{font-size:21px;font-weight:normal}
+.era p{display:flex;align-items:center;gap:16px;text-shadow:0 1px 4px #08110d}
+.era p span{font-size:14px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;border-radius:50%;border:1px solid #fbefd870}
+.arrows button:hover{background:#07150d97;border-color:var(--gold)}
+.arrows svg{height:18px;width:18px;fill:none;stroke:currentColor;stroke-width:1.4}
+.paper{background:var(--paper);color:var(--ink)}
+.section{padding:clamp(42px,6vw,80px) 0}
+.connect{display:grid;grid-template-columns:1fr 1.14fr;gap:7vw}
+.connect p{margin:16px 0 22px}
+.dark{background:var(--ink);color:var(--ivory)}
+.dark:hover{background:#2b5044}
+.steps{counter-reset:guide}
+.steps div{position:relative;counter-increment:guide;padding-left:48px}
+.steps div+div{margin-top:25px}
+.steps div:before{position:absolute;top:-3px;left:0;content:"0" counter(guide);font:italic 22px/1.6 Georgia,serif;color:#886531}
+h3{font-size:18px;line-height:1.65}
+.steps p{margin:5px 0 0;font-size:15px;color:#39524a}
+#prayer{border-top:1px solid #b9b6a8;display:grid;grid-template-columns:minmax(260px,1fr) 1.17fr;gap:8vw;align-items:center}
+.label{font-size:14px;font-weight:bold;letter-spacing:.08em;color:#855520}
+blockquote{font-size:clamp(24px,2.75vw,35px);line-height:1.52;margin:17px 0}
+#prayer .body{margin:10px 0 21px}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice button{border:1px solid #5b6a59;border-radius:3px;padding:8px 16px;font-weight:bold}
+.choice button[aria-pressed=true]{background:var(--ink);color:#fff8df}
+#result{margin:16px 0 0;min-height:3.6em;font-size:15px}
+#prayer figure{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+#prayer img{width:min(100%,348px);height:auto;box-shadow:2px 13px 24px #48270429;display:block}
+#prayer figcaption{margin-top:13px;font-size:15px}
+#download{display:inline-flex;min-height:46px;align-items:center}
+.gallery h2{margin-bottom:10px}
+.gallery p{color:#c0d1c3}
+.files{margin:32px 0 0;padding:0;list-style:none;border-top:1px solid #f7e5c745}
+.files li{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;border-bottom:1px solid #f7e5c72f;padding:12px 0}
+.files a{display:flex;align-items:center;min-height:46px;color:var(--gold);font-weight:bold}
+.files span{font-size:14px;color:#c4d4c7}
+@media(max-width:790px){
+ :root{--page:88vw}
+ .hero{min-height:clamp(545px,84svh,710px)}
+ .hero:before{background:linear-gradient(#07150ef2,#081a130d 20%,#061810a1 42%,#071810df 78%,#0a1a15)}
+ .seal{gap:7px;letter-spacing:0;font-size:13px}
+ .seal img{width:30px;height:30px}
+ nav{padding:11px 0;gap:14px;font-size:13px}
+ .intro{padding:96px 0 28px;align-self:end}
+ .intro h1{font-size:clamp(53px,12vw,86px)}
+ .intro p{margin:14px 0 20px}
+ .action{padding:10px 16px}
+ .gold{gap:14px}
+ .era{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px 12px;padding-bottom:21px}
+ .era small{font-size:12px}
+ .line{flex:1;gap:2px}
+ .intro{margin-block:0}
+ .era p{grid-column:1/-1;grid-row:2;width:100%;min-height:36px;gap:12px}
+ .era strong{font-size:19px}
+ .era p span{font-size:13px}
+ .connect,#prayer{grid-template-columns:1fr;gap:34px}
+ .steps div{padding-left:39px}
+ #prayer img{width:min(100%,310px)}
+ .files li{display:block;padding:12px 0 17px}
+ .files span{display:block}
+}
+@media(max-width:375px){
+ .seal img{display:none}
+ nav{gap:11px}
+ .action{padding-inline:12px;font-size:15px}
+ .intro p{font-size:15px}
+ .actions{gap:8px}
+ .intro{padding-top:78px}
+ .choice button{padding-inline:12px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .hero{min-height:100svh}
+ .hero:before{background:linear-gradient(90deg,#07150ee8,#0618107a 64%,transparent),linear-gradient(transparent 56%,#0a1a15)}
+ nav{padding:3px 0}
+ .intro{padding:14px 0}
+ .intro h1{font-size:46px}
+ .intro p{font-size:14px;margin:7px 0 11px}
+ .action{min-height:45px;padding:7px 15px;font-size:15px}
+ .era{display:flex;gap:14px;padding:3px 0 10px}
+ .era p{width:auto;flex:1;justify-content:center}
+ .era .line{display:none}
+ .era p span{font-size:12px}
+ .era strong{font-size:16px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+ <img id="scene" src="dist/epoch0.webp" alt="구석기 시대의 섬 풍경">
+ <nav class="wrap" aria-label="바로가기">
+  <strong class="seal"><img src="dist/aether-192.png" alt="">신의 손길</strong>
+  <a href="#mobile">휴대폰 연결</a><a href="#prayer">첫 기도</a><a href="#films">영상</a>
+ </nav>
+ <div class="intro wrap">
+  <h1>에테르 섬</h1>
+  <p id="intro">스무 사람이 처음으로 불을 피웠습니다.<br>이 작은 마을의 신이 되어 보세요.</p>
+  <div class="actions">
+   <a id="play" class="action gold" href="에테르 섬.html">게임 열기 <span aria-hidden="true">→</span></a>
+   <a class="action clear" href="#mobile">휴대폰으로 하기</a>
+  </div>
+ </div>
+ <div class="era wrap" role="group" aria-label="열 시대의 배경 미리보기">
+  <small>시대 풍경　<span id="counter">01 / 10</span></small>
+  <div class="line" aria-hidden="true"></div>
+  <p aria-live="polite" aria-atomic="true"><strong id="era">구석기 시대</strong><span id="tech">뗀석기와 불</span></p>
+  <div class="arrows">
+   <button type="button" id="prev" aria-label="이전 시대 풍경"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M13 3l-7 7 7 7"/></svg></button>
+   <button type="button" id="next" aria-label="다음 시대 풍경"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 3l7 7-7 7"/></svg></button>
+  </div>
+ </div>
+</header>
+<div class="paper">
+<section class="wrap connect section" id="mobile">
+ <div>
+  <h2>휴대폰으로 섬에 들어가기</h2>
+  <p>이 PC와 휴대폰을 같은 와이파이에 연결하세요. 아래 버튼으로 PC에 QR 코드를 띄우고 휴대폰 카메라로 읽으세요.</p>
+  <a id="qr" class="action dark" href="http://127.0.0.1:5275/join">PC에서 QR 코드 열기</a>
+ </div>
+ <div class="steps">
+  <div><h3>QR 화면이 열리지 않을 때</h3><p>PC의 에테르 섬 폴더에서 <b>모바일로 실행.cmd</b>를 두 번 누르세요. 새로 열린 창의 QR 주소를 사용하세요. 휴대폰으로 플레이하는 동안 PC를 켜 두세요.</p></div>
+  <div><h3>같은 섬을 이어 할 때</h3><p>원래 게임을 일시 정지하고 <b>설정 → 파일로 저장</b>을 누르세요. 받은 JSON 파일을 휴대폰으로 옮기고 <b>설정 → 불러오기</b>로 여세요. 휴대폰에 있던 기록도 교체 전에 파일로 보관하세요.</p></div>
+ </div>
+</section>
+<section class="wrap section" id="prayer" aria-labelledby="ask">
+ <div>
+  <h2 class="label" id="ask">구석기 시대 · 첫여름 · 나래의 기도</h2>
+  <blockquote>“사냥감이 귀해요. 불가에 둘러앉은 아이들에게 우리 몫을 나눠 주실래요?”</blockquote>
+  <p class="body">식량 172개 중 35개를 나눠 줄까요? 한 섬에서 두 번 플레이한 기록입니다. 두 대답을 골라 봐도 내 섬의 기록은 그대로예요.</p>
+  <div class="choice" role="group" aria-label="나래에게 보낼 답">
+   <button id="grant" type="button" aria-pressed="true">소원 성취</button>
+   <button id="trial" type="button" aria-pressed="false">시련 내리기</button>
+  </div>
+  <p id="result" aria-live="polite">“얘들아, 불가로 와. 같이 먹자!”<br>남은 식량 137개 · 신앙 +10</p>
+ </div>
+ <figure><img id="letter" src="studio/turns/carry/20261226234139/grant.png" alt="아이들을 불러 모으는 나래의 엽서" width="1080" height="1350"><figcaption><a id="download" href="studio/turns/carry/20261226234139/grant.png" download="나래의 소원.png">이 엽서 저장하기</a></figcaption></figure>
+</section>
+</div>
+<section class="wrap section gallery" id="films">
+ <h2>섬에서 보낸 하루</h2>
+ <p>긴 영상 두 편과 세로 영상 열여덟 편을 담았습니다. 아래 자료는 이 컴퓨터에서 열립니다.</p>
+ <ul class="files">
+  <li><a href="게시용 안내.html" id="collection">영상과 사진 모아 보기 →</a><span>실제 게임 화면 · 표지 · 자막 · 게시문</span></li>
+  <li><a href="publish/YouTube/YouTube.mp4">하람의 하루</a><span>유튜브 본편　3분 40초</span></li>
+  <li><a href="publish02/두세대.mp4">두 세대</a><span>두 번째 개발 일지　3분 20초</span></li>
+  <li><a href="publish/Reels/Reels.mp4">하람과 소라, 모닥불 옆의 두 사람</a><span>인스타그램 릴스　34초</span></li>
+  <li><a href="publish/Shorts/Shorts.mp4">하람에게 벼락을 또 내린다면?</a><span>유튜브 쇼츠　35초</span></li>
+  <li><a href="publish/TikTok/TikTok.mp4">소라의 노래와 제사</a><span>틱톡　26초</span></li>
+  <li><a id="poll" href="나래의 기도 - 엽서와 투표.zip" download="나래의 기도 - 엽서와 투표.zip">나래의 두 엽서와 투표 글 받기</a><span>커뮤니티용　3.7 MB</span></li>
+ </ul>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const scenes=[['구석기 시대','뗀석기와 불'],['신석기 시대','간석기와 농경'],['청동기 시대','청동 주조'],['철기 시대','철제 농기구'],['고전 시대','도시와 상수도'],['중세 시대','수차와 제분'],['근세','활판 인쇄'],['산업 시대','증기 기관'],['현대','전력망과 백신'],['미래 시대','자율 생산과 우주 항해']]
+const chapter=[
+ ['스무 사람이 처음으로 불을 피웠습니다.','이 작은 마을의 신이 되어 보세요.'],
+ ['강가에 뿌린 씨앗이 싹을 틔웠습니다.','첫 수확을 누구와 나눌까요?'],
+ ['새 도끼날이 나무를 깊이 파고듭니다.','누구의 집을 먼저 지어 줄까요?'],
+ ['돌밭에 쇠로 만든 쟁기가 들어갑니다.','이제 겨울에도 더 거둘 수 있어요.'],
+ ['먼 샘의 물이 광장까지 닿았습니다.','우물 곁에 학당이 들어섭니다.'],
+ ['강가에 물레방아가 돌기 시작합니다.','오늘은 누가 밀가루를 받아 갈까요?'],
+ ['인쇄소에 첫 활자를 놓았습니다.','섬의 어떤 이야기를 남길까요?'],
+ ['증기 기관이 공장을 깨웁니다.','목재가 쌓이고 새집이 늘어납니다.'],
+ ['밤에도 병원 불이 켜져 있습니다.','입원한 이웃을 만나러 가 볼까요?'],
+ ['작은 모닥불에서 시작한 마을이','이제 별 너머로 탐사선을 보냅니다.']
+]
+let at=0
+const marks=scenes.map(()=>document.querySelector('.line').appendChild(document.createElement('i')))
+function show(index){
+ at=(index+scenes.length)%scenes.length
+ const [title,tech]=scenes[at]
+ $('scene').src='dist/'+(at===5?'valley':'epoch'+at)+'.webp'
+ $('scene').alt=title+'의 섬 풍경'
+ $('intro').replaceChildren(chapter[at][0],document.createElement('br'),chapter[at][1])
+ $('counter').textContent=String(at+1).padStart(2,'0')+' / 10'
+ $('era').textContent=title
+ $('tech').textContent=tech
+ marks.forEach((el,i)=>el.classList.toggle('active',i===at))
+}
+show(0)
+$('prev').onclick=()=>show(at-1)
+$('next').onclick=()=>show(at+1)
+document.querySelector('.arrows').onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+ e.preventDefault()
+ show(at+(e.key==='ArrowRight'?1:-1))
+}
+const cards={}
+function loadPostcards(encoded,bounds){
+ const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(encoded):Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))
+ const zip=new Blob([bytes],{type:'application/zip'})
+ $('poll').href=URL.createObjectURL(zip)
+ for(const [id,[start,end]] of Object.entries(bounds))cards[id]=URL.createObjectURL(zip.slice(start,end,'image/png'))
+ $('download').href=cards[$('grant').getAttribute('aria-pressed')==='true'?'grant':'trial']
+}
+function answer(id,text,food,faith,name,alt){
+ const url=cards[id]||'studio/turns/carry/20261226234139/'+id+'.png'
+ for(const key of ['grant','trial'])$(key).setAttribute('aria-pressed',String(key===id))
+ $('result').replaceChildren('“'+text+'”',document.createElement('br'),'남은 식량 '+food+'개 · 신앙 +'+faith)
+ $('letter').alt=alt
+ $('letter').src=url
+ $('download').href=url
+ $('download').download=name+'.png'
+}
+$('grant').onclick=()=>answer('grant','얘들아, 불가로 와. 같이 먹자!',137,10,'나래의 소원','아이들을 불러 모으는 나래의 엽서')
+$('trial').onclick=()=>answer('trial','아이들 몫은 남기고 싶었는데…',172,35,'나래의 시련','아이들 몫을 남기고 싶었던 나래의 엽서')
+</script>
+<script src="studio/turns/carry/20261226234139/postcards.js"></script>
+</body>
+</html>

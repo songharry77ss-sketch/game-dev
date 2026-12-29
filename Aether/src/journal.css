@@ -1,0 +1,207 @@
+/* The village journal lives entirely inside the open dialog. */
+#layer {
+  background:rgb(3 14 12 / 46%);
+  backdrop-filter:blur(4px);
+}
+#layer .panel {
+  --body:#f5f1df;
+  --gold:#f2ca81;
+  --soft:#bdcbc1;
+  --mint:#96d7b8;
+  --rose:#ffa995;
+  --line:rgb(223 232 203 / 16%);
+  --wash:rgb(215 244 217 / 7%);
+  --paper:#13211f;
+  --gutter:clamp(14px,4vw,23px);
+  --serif:"AppleMyungjo","Batang","바탕",serif;
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  letter-spacing:-.012em;
+  font-variant-numeric:tabular-nums;
+  color:var(--body);
+  background:rgb(19 33 31 / 97%);
+  border:1px solid var(--line);
+  border-radius:12px;
+  box-shadow:0 15px 46px #030d0a66;
+  text-shadow:none;
+}
+#layer .panel header {
+  --size:29px;
+  margin:0;
+  padding:10px calc(var(--gutter) - 8px) 10px var(--gutter);
+  border-color:var(--line);
+}
+#layer .panel h2 {
+  font:700 21px/1.4 var(--serif);
+  color:var(--body);
+  letter-spacing:-.02em;
+  text-shadow:none;
+}
+#layer .panel header button {
+  background:none;
+  box-shadow:none;
+  border:0;
+  width:44px;height:44px;
+  color:var(--soft);
+}
+#layer .panel header button:first-child { margin-left:-12px }
+#layer .panel svg { stroke-width:1.8;stroke-linecap:round }
+#layer .panel .icon { filter:none }
+#layer .panel .orderChoices button svg { width:min(22px,var(--size)); height:min(22px,var(--size)); stroke-width:1.65; color:#f5dda5 }
+#layer .panel .content {
+  margin:0;
+  padding:16px var(--gutter) 23px;
+  scrollbar-color:#80968b66 transparent;
+}
+#layer .panel h3 {
+  font-size:14px;
+  letter-spacing:.01em;
+  margin:20px 0 10px;
+}
+#layer .panel .content>:first-child,
+#layer .panel .content .rule:first-child h3 { margin-top:0 }
+#layer .panel h3:after { background:var(--line) }
+#layer .panel :is(small,.note,.ageFoot) { color:var(--soft) }
+#layer .panel :is(.entry,.member,.profile,.row,.lifeRow,.upgrade,.note,.study,.metrics>div+div,.studyStock>span+span) {
+  border-color:var(--line);
+}
+#layer .panel :is(.entry,.member,.upgrade) { color:var(--body);padding-block:13px }
+#layer .panel :is(.member,.entry) svg { color:#afc2b6 }
+#layer .panel :is(.entry,.upgrade) p { line-height:1.65 }
+#layer .panel :is(.metrics b,.note small,.request b,.member .personNow,.upgrade small) { color:var(--gold) }
+#layer .panel :is(.action,.segments button) {
+  border:none;
+  background:#2b403b;
+  color:var(--body);
+  border-radius:6px;
+  min-height:44px;
+  box-shadow:none;
+  font-weight:600;
+  text-shadow:none;
+}
+#layer .panel .action.tiny { min-height:40px;padding-inline:10px }
+#layer .panel :is(.action.primary,.segments [aria-pressed=true],.moodChoices [aria-pressed=true]) {
+  background:var(--gold);color:#19241e;
+}
+#layer .panel :is(.action.danger,[data-act^="direct:bolt"]) { background:#482d28;color:#ffbfaa }
+#layer .panel [data-act^="direct:bless"] { background:#29483d;color:#b3efd0 }
+#layer .panel :is(.action:disabled,.studyBuy button:disabled) { background:#23332f;color:#9aa9a0;opacity:1 }
+#layer .panel :is(select,input) {
+  min-height:44px;
+  border:1px solid #c3d5bc38;
+  color:var(--body);
+  background:#0d1917;
+}
+#layer .panel input::placeholder { color:#a5b7ac }
+#layer .panel .switch { position:relative;border:none;background:#40554e;padding:4px }
+#layer .panel .switch:before { background:var(--body) }
+#layer .panel .switch:after { content:"";position:absolute;inset:-8px 0 }
+#layer .panel .switch[aria-checked=true] { background:var(--mint) }
+#layer .panel .switch[aria-checked=true]:before { background:var(--paper) }
+#layer .panel :is(button,input,select):focus-visible { outline:2px solid var(--mint);outline-offset:1px }
+#layer .panel :is(.explain,.request) {
+  border:none;
+  border-left:2px solid var(--gold);
+  border-radius:0;
+  background:var(--wash);
+  color:var(--body);
+}
+#layer .panel .track,#layer .panel .soulMeters i {
+  height:5px;border:0;border-radius:3px;background:#ffffff1c;
+}
+#layer .panel .track div { box-shadow:none }
+#layer .panel #overview { border:0;border-radius:5px }
+
+/* Portrait, household, daily needs and choices */
+canvas.portrait {
+  background:radial-gradient(ellipse at 50% 85%,#c2a580,#5c5949 66%,#24312c);
+}
+canvas.portrait.departed { filter:sepia(.45) saturate(.65); }
+#layer .panel .survivor em { color:var(--mint) }
+#layer .panel .survivor span { min-width:0 }
+#layer .panel .survivor b { overflow-wrap:anywhere }
+#layer .panel .portrait {
+  box-shadow:none;
+  margin:0;
+  outline:1px solid var(--line);
+  outline-offset:1px;
+}
+#layer .panel .profile { gap:15px }
+#layer .panel .profile b { font:700 20px/1.4 var(--serif) }
+#layer .panel .profile .portrait { width:76px;height:76px }
+#layer .panel .profile.intimate .portrait { width:60px;height:60px }
+#layer .panel .profile.intimate button { gap:5px;color:var(--mint);background:var(--wash) }
+#layer .panel .moodNow {
+  background:transparent;
+  border:0;border-top:1px solid var(--line);
+  padding:13px 0 9px;
+  border-radius:0;
+}
+#layer .panel .moodNow.injured { border-color:#faac925e }
+#layer .panel .moodNow.injured em { color:var(--rose) }
+#layer .panel :is(.moodNow p,.ageStory) { color:var(--body) }
+#layer .panel :is(.actionNote,#mindDetail,.soulMeters span,.agePerk) { color:var(--soft) }
+#layer .panel .orderChoices .action:not(:disabled) { background:var(--wash) }
+#layer .panel .orderChoices .activeOrder:not(:disabled) {
+  color:var(--gold);
+  background:#f2ca811a;
+  box-shadow:inset 0 -2px var(--gold);
+}
+#layer .panel .moodChoices { gap:4px }
+#layer .panel .moodChoices .action { min-width:0 }
+
+/* Age illustrations are full-bleed. The illuminated timeline marks the current era. */
+#layer .panel .eraBox { border:0;background:var(--wash) }
+#layer .panel.historyPanel .content { --inset:var(--gutter);padding-top:0 }
+#layer .panel .agesHead {
+  background:var(--paper);
+  border-color:var(--line);
+  box-shadow:none;
+  padding-bottom:13px;
+}
+#layer .panel .ageHero { border-radius:6px }
+#layer .panel .ageHero:after { background:linear-gradient(transparent,#091611d9) }
+#layer .panel .ageHeroMain b { letter-spacing:0 }
+#layer .panel .ageLink { color:var(--body);border:0;background:#0c1e19d9 }
+#layer .panel .ageNode { padding-bottom:14px }
+#layer .panel .ageNode:before { background:#abc4b44a }
+#layer .panel .ageNode:after { background:var(--gold);border:0 }
+#layer .panel .ageNode.upcoming:after { background:#53665d }
+#layer .panel .ageNode.current:after { box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--gold) }
+#layer .panel .ageChapter { border:0;border-radius:0;background:transparent }
+#layer .panel .ageNode+.ageNode .ageChapter { border-top:1px solid var(--line);padding-top:10px }
+#layer .panel .ageView { padding:3px 0 4px }
+#layer .panel .ageThumb { border:0 }
+#layer .panel .ageChapter :is(.agePerk,.ageStory,.study,.studyDone) { margin-inline:0 }
+#layer .panel .ageChapter .study { border:0;padding:0;margin-block:10px 0 }
+#layer .panel .agePerk span { color:var(--mint) }
+#layer .panel .upcoming .agePerk span { color:var(--soft) }
+#layer .panel .passed .ageCopy small { color:var(--mint) }
+
+@media(hover:hover) {
+  #layer .panel button:hover:not(:disabled) { filter:brightness(1.12) }
+  #layer .panel :is(.member,.entry,.ageView,header button):hover:not(:disabled) { background:var(--wash) }
+}
+@media(max-width:480px) {
+  #layer .panel header { padding-block:5px }
+  #layer .panel h2 { font-size:19px }
+  #layer .panel .content { padding-block:13px 17px }
+  #layer .panel .profile { gap:11px }
+  #layer .panel .profile .portrait { width:61px;height:61px }
+  #layer .panel .profile.intimate .portrait { width:51px;height:51px }
+  #layer .panel .profile b { font-size:18px }
+  #layer .panel h3 { margin:16px 0 8px }
+}
+@media(max-width:355px) {
+  #layer .panel { --gutter:11px }
+  #layer .panel .profile { gap:8px }
+  #layer .panel .actions { gap:5px }
+  #layer .panel .actions .action { padding-inline:5px }
+  #layer .panel .action.tiny { padding-inline:7px }
+}
+@media(max-height:500px) {
+  #layer .panel header { padding-block:2px }
+  #layer .panel .agesHead { padding-block:7px }
+}
+@media(max-height:500px) and (min-width:500px) {
+  #layer .panel .current .ageChapter :is(.ageStory,.agePerk) { margin-left:10px }
+}

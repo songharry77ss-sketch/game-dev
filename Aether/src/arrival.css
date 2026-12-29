@@ -1,0 +1,12 @@
+#arrival{position:absolute;inset:0;display:grid;place-items:center;text-align:center;isolation:isolate;background:#142521;color:#fff7e2}
+#arrival .dawn{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center}
+#arrival:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 55%,#0f1f1ce8,transparent 65%),linear-gradient(#222e2a73,#11201cf5 95%)}
+#arrival .returnView{width:min(77vw,340px);text-shadow:0 1px 8px #06110c}
+#arrival .lastSeen{font:600 15px var(--serif);color:#f6dfa8;letter-spacing:.18em}
+#arrival h1{margin:8px 0 clamp(24px,7vh,68px);font:600 clamp(25px,6vw,37px)/1.5 var(--serif)}
+#arrival .returnDate{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px}
+#arrival .returnDate span{color:#eddcb8}
+#arrival progress{appearance:none;display:block;background:#fff3e736;height:3px;margin-top:12px;border:none;width:100%;color:#eac17c;accent-color:#eac17c}
+#arrival progress::-webkit-progress-bar{background:transparent}
+#arrival progress::-webkit-progress-value{background:#eac17c}
+#arrival progress::-moz-progress-bar{background:#eac17c}

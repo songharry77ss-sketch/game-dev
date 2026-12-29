@@ -1,0 +1,23 @@
+[Script Info]
+Title: Ithaca - The Signal
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+ScaledBorderAndShadow: yes
+WrapStyle: 2
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Story,Malgun Gothic,50,&H00F5FCFF,&H00F5FCFF,&H9B100905,&H50040302,-1,0,0,0,100,100,0,0,1,2.3,3.2,8,38,38,133,1
+Style: Title,Malgun Gothic,60,&H00F5FCFF,&H00F5FCFF,&H9B100905,&H50040302,-1,0,0,0,100,100,1,0,1,2.3,3.2,8,38,38,133,1
+Style: Deck,Malgun Gothic,29,&H009AD7FF,&H009AD7FF,&H9B100905,&H50040302,-1,0,0,0,100,100,6,0,1,1.7,2,8,38,38,222,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.37,Story,,0,0,0,,{\fad(75,115)}아직 한 명이\N해변에 남았다.
+Dialogue: 0,0:00:03.51,0:00:06.89,Story,,0,0,0,,{\fad(110,115)}두 번.\N살아 있다는 신호다.
+Dialogue: 0,0:00:07.04,0:00:09.43,Story,,0,0,0,,{\fad(95,120)}“제 노는 아직\N있습니까?”
+Dialogue: 0,0:00:09.54,0:00:12.29,Story,,0,0,0,,{\fad(110,180)}“다몬, 맨 앞자리는\N네 거다.”
+Dialogue: 0,0:00:12.35,0:00:14.95,Title,,0,0,0,,{\fad(190,210)}이타카로의 귀환
+Dialogue: 0,0:00:12.51,0:00:14.95,Deck,,0,0,0,,{\fad(190,210)}마지막 승선자

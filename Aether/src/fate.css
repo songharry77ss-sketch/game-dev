@@ -1,0 +1,42 @@
+#witness .fateGate{display:flex;align-items:center;justify-content:center;gap:7px;position:absolute;left:50%;transform:translateX(-50%);top:var(--top);height:43px;padding:0 16px;font:600 16px var(--serif);color:#ffebbd;text-shadow:0 1px 3px #000}
+#witness .fateGate svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+#fates{width:min(555px,95vw);max-height:95dvh;margin:auto;padding:clamp(12px,3vw,26px);box-sizing:border-box;overflow:auto;color:#efe8d7;background:linear-gradient(160deg,#1e302a,#101a1b);border:1px solid #dcb87b78;border-radius:10px;box-shadow:0 22px 72px #040f0ecc;font:500 15px/1.5 var(--font);text-align:center;overscroll-behavior:contain;word-break:keep-all;overflow-wrap:anywhere}
+#fates::backdrop{background:#050b0fc4;backdrop-filter:blur(5px)}
+#fates h2{font:600 clamp(20px,5vw,28px) var(--serif);margin:0;color:#ffedcb}
+#fates>p{margin:8px auto 15px;color:#d6dbc6}
+#fates section{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid #d9be8d42;margin-bottom:13px}
+#fates article{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:15px 9px 17px;--tone:#f9d68f}
+#fates .bolt{--tone:#b7cfee;border-left:1px solid #d9be8d42}
+#fates h3{display:flex;align-items:center;gap:4px;color:var(--tone);font-size:16px;margin:0 auto}
+#fates svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#fates canvas{width:min(125px,28vw,19vh);border-radius:50%;margin:9px auto 12px;background:radial-gradient(ellipse at 50% 95%,#daae71,#715840 62%,#141a17)}
+#fates .bolt canvas{background:radial-gradient(ellipse at 50% 95%,#a5bed5,#344e5b 62%,#141a17)}
+#fates .dim{filter:grayscale(1);opacity:.6}
+#fates article b{font-size:16px;color:#fff}
+#fates article small{display:block;font-size:13px;color:var(--tone)}
+#fates article p{margin:9px 0 16px;font-size:14px}
+#fates article button{margin-top:auto;background:var(--tone);color:#161f1c;border-radius:4px;padding:7px 4px;font-size:15px;line-height:1.4;font-weight:700;width:100%;max-width:177px}
+#fates article button small{color:#393934;font-size:12px}
+#fates footer{font-size:13px;color:#b7c4ba}
+#fates>button{height:44px;color:#ffe8ba;font-size:15px;margin-top:6px;padding:0 10px;border-radius:4px}
+#fates>button:focus-visible{outline:1px solid #ffe8ba80;outline-offset:-2px}
+#fates button:hover{filter:brightness(1.15)}
+@media(max-width:760px){
+ #witness .fateGate{top:calc(var(--top) + 42px);left:var(--left);transform:none;gap:4px;padding:0 9px;height:35px;font:600 12px var(--font);background:#0b171cbf;border-radius:4px}
+ #witness .fateGate svg{width:16px}
+ #fates>p,#fates article p{font-size:13px}
+ #fates article{padding-inline:6px}
+}
+@media(max-height:500px){
+ #fates{width:min(800px,97vw);padding:9px 13px}
+ #fates h2{font-size:17px}
+ #fates>p{margin:1px 0 6px}
+ #fates article{padding:5px 9px}
+ #fates canvas{display:none}
+ #fates article p{margin:4px 0 6px;font-size:12px}
+ #fates footer br{display:none}
+ #fates article b,#fates article button,#fates h3{font-size:13px}
+ #fates section{margin-bottom:5px}
+ #fates footer{font-size:11px}
+ #fates>button{height:31px;font-size:13px}
+}

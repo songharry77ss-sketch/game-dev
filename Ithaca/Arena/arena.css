@@ -1,0 +1,81 @@
+*{box-sizing:border-box}
+body,html{height:100%}
+:root{--gold:#efcf93;--line:#dfbf8588;--ink:#090f14;--gap:clamp(16px,3.8vw,100px)}
+body{margin:0;background:#06111b;color:#fdf6e7;user-select:none;overflow:hidden;font:16px/1.5 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;text-shadow:0 2px 6px #030709;touch-action:none;word-break:keep-all}
+#view,#shade,#pain,.veil{position:fixed;inset:0;width:100%;height:100%}
+#shade,#pain,.enemy,#mission,#message,#waypoint,footer,.info{pointer-events:none}
+#shade{background:radial-gradient(ellipse at 50% 45%,transparent 42%,#01091548 93%),linear-gradient(#040e1d70,transparent 23%,transparent 76%,#0109159e);transition:background .2s}
+[data-mode=ready] #shade{background:linear-gradient(90deg,#06111ee8,transparent 56%),linear-gradient(#04122140,transparent 55%,#010915c5)}
+#pain{box-shadow:inset 0 0 13vw #b1231e;opacity:0}
+small,.ch{letter-spacing:.18em;color:var(--gold);font-size:clamp(11px,1vw,16px)}
+button{background:#06121ec9;border:1px solid var(--line);font:inherit;color:#fff6dc;cursor:pointer;padding:10px 18px;display:inline-flex;justify-content:center;align-items:center;min-height:43px;gap:6px;touch-action:none}
+button:hover,button:focus-visible{color:#ffd791;border-color:#ffdb85;background:#19242e}
+button:active{transform:scale(.98)}
+kbd{font:500 12px system-ui;padding:3px 6px;border:1px solid #ffffff87;border-radius:3px}
+.go{background:#f1d8a4;color:var(--ink);letter-spacing:.09em;min-width:170px;font-weight:700;min-height:50px}
+.go kbd{border-color:#080c1677}
+#expert{margin-left:10px;font-size:14px;min-height:50px;vertical-align:top}
+#expert[aria-pressed=true]{background:#5b251be6;border-color:#d99a60}
+@media(max-width:400px){#expert{margin-left:4px;min-width:80px;padding-inline:7px}.go{min-width:130px;padding-inline:10px}}
+@media(max-height:540px){#expert{min-height:43px}}
+.go:hover,.go:focus-visible{color:#1a2631;background:#ffefcb}
+.title{position:absolute;display:none;top:46%;transform:translateY(-50%);left:7%;max-width:48%}
+[data-mode=ready] .title{display:block}
+.ch{display:flex;align-items:center;gap:12px;font-weight:bold}
+i{width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
+h1,h2{font:500 clamp(40px,4.9vw,112px)/1.2 Batang,AppleMyungjo,serif;margin:16px 0 20px;letter-spacing:-.03em}
+.rule{background:linear-gradient(90deg,#f6d795,transparent);height:1px;width:87%}
+p{line-height:1.8;font-size:clamp(15px,1.2vw,22px);margin:24px 0 30px}
+.info,aside{position:absolute;top:5%;display:flex;gap:12px;align-items:center}
+.info{left:var(--gap)}.info img{width:55px;display:block}.info small{letter-spacing:.25em;font-family:Georgia,serif;font-size:12px}
+#who{font-weight:600;font-size:15px;letter-spacing:.09em}
+.bars{width:clamp(138px,16vw,312px);height:8px;background:#130f0fc9;outline:1px solid #ebe1ae88;margin:6px 0}
+.bars.thin{height:4px;outline:0}
+.bars>div{height:100%;width:100%;background:linear-gradient(90deg,#872f21,#e35c3d);transform-origin:left}
+.bars.thin>div{background:#83b7a9}
+[data-mode=ready] .bars,[data-mode=ready] #who{display:none}
+[data-mode=ready] .info small{font-size:15px}
+aside{right:var(--gap);gap:7px;font-size:14px}
+aside button{padding:8px 12px;border-color:#f2ddae45;background:#08141b8a}
+#performance{color:#fff9e1;white-space:pre;text-align:right;margin-right:10px;font:13px/1.4 monospace}
+#mission{position:absolute;left:var(--gap);top:calc(5% + 100px);border-left:2px solid var(--gold);padding:6px 15px;background:linear-gradient(90deg,#030c15c4,transparent);display:none}
+[data-mode=play] #mission{display:block}
+#goal{font-size:16px;letter-spacing:.035em;margin-top:4px}
+.enemy,#waypoint{position:absolute;display:none;left:0;top:0;will-change:transform}
+.enemy{width:92px;background:#150a09a8;height:5px;outline:1px solid #e4c0748c}
+.enemy span{position:absolute;bottom:14px;width:110px;text-align:center;left:-9px;font-weight:700;color:#ffdb8d;font-size:15px}
+.enemy.warn span{background:#2b120ad9;padding:3px 0}
+.enemy>div{height:100%;background:#ba5037;transform-origin:left}
+.enemy.warn>div{background:#ffe098}
+#waypoint{border-bottom:1px solid var(--gold);background:#030f1db0;color:var(--gold);padding:5px 14px;font-size:14px;text-align:center;white-space:nowrap}
+footer{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);display:flex;justify-content:center;align-items:center;gap:clamp(9px,1.8vw,44px);font-size:clamp(13px,1vw,18px);width:max-content;max-width:94%;flex-wrap:wrap}
+footer span{white-space:nowrap}footer kbd{display:inline-block;background:#0c131cca;color:#f8eac9;margin-right:6px}
+#message,#context{position:absolute;left:50%;transform:translateX(-50%);white-space:pre-line;width:max-content;max-width:86%;text-align:center}
+#message{bottom:17%;font-size:clamp(16px,1.32vw,24px);font-weight:600;background:#07101bcd;padding:10px 25px;border-bottom:1px solid var(--line)}
+#context{display:none;bottom:23%;font-weight:600;background:linear-gradient(90deg,#6e522d var(--progress),#07101bd9 var(--progress))}
+#message:empty{display:none}
+.veil{background:#040d16c7;display:none;justify-content:center;align-items:center;z-index:5;text-align:center;backdrop-filter:blur(6px)}
+[data-mode=load] .veil,[data-mode=pause] .veil,[data-mode=lost] .veil,[data-mode=won] .veil{display:flex}
+section{max-height:96vh;overflow:auto;padding:25px;width:min(650px,96vw)}
+h2{font-size:clamp(31px,3vw,55px)}
+section p{white-space:pre-line;font-size:16px}
+#continue,#restart{margin:4px}
+.options{display:none;gap:8px;grid-template-columns:1fr 1fr;margin-bottom:20px}
+[data-mode=pause] .options{display:grid}
+[data-mode=load] .veil button,[data-mode=lost] #restart,[data-mode=won] #restart{display:none}
+#touch{display:none}
+@media(pointer:coarse){[data-mode=play] #touch{display:block}#pad{position:fixed;bottom:24px;left:5%;width:110px;height:110px;border:1px solid #f8df99ba;border-radius:50%;background:#07121f73}
+#pad i{display:block;position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#ffedcacc}
+.moves{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:fixed;bottom:24px;right:5%}
+.moves button{padding:8px 11px;min-height:48px}
+footer{display:none}#message{bottom:150px}#context{bottom:31%}}
+@media(max-width:740px),(max-height:480px){
+.info img{width:36px}.info small,#sound,aside kbd{display:none}
+aside{top:4%;font-size:13px}aside button{min-height:34px;padding:6px 10px}
+.title{left:6%;max-width:85%;top:53%}.ch{font-size:11px}
+h1{font-size:clamp(35px,6vw,55px);margin:10px 0}
+p{font-size:14px;margin:14px 0}#mission{top:calc(4% + 62px);padding:4px 8px}#mission small{display:none}
+#goal{font-size:13px}#who{font-size:13px}#performance{font-size:10px}
+.options button{font-size:13px;padding:6px}.go{min-height:43px}
+}
+@media(max-aspect-ratio:1/1){.title{top:68%;left:6%;width:89%;max-width:89%}[data-mode=ready] #shade{background:linear-gradient(0deg,#060d18,transparent 78%)}#message{font-size:14px}#performance{display:none}}

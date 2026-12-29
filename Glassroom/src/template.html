@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
+<meta name="theme-color" content="#191029">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MIRA">
+<title>MIRA ♡ 유리 너머의 미라</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2319142e'/%3E%3Cpath fill='%23d6aafa' d='M20 35C-13 12 12-2 20 11 28-2 53 12 20 35Z'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<script>const desktop = new URLSearchParams(location.search).has('desktop'); if(desktop)document.documentElement.classList.add('desktop');</script>
+<!--ICONS-->
+<main id="screen" aria-label="유리 너머의 미라">
+  <div id="room">
+    <div id="sky"></div><div id="shade"></div><div id="heat"></div>
+    <canvas id="dust"></canvas>
+    <div id="ledge"></div><div id="contact"></div>
+    <div id="character">
+      <canvas id="model"></canvas>
+      <div id="palm"></div>
+    </div>
+    <div id="glass"></div>
+    <canvas id="spark"></canvas>
+  </div>
+  <div id="surface" aria-label="미라를 누르거나 끌어서 던지세요"></div>
+  <div id="talk" role="status" aria-live="polite">
+    <div id="speech"><div id="nametag"><svg><use href="#tinyHeart"/></svg>미라</div>
+      <div id="line"></div><span id="twinkle">✦</span>
+    </div>
+  </div>
+  <section id="meter" aria-label="미라의 상태">
+    <div id="gauge"><div class="readout"><b>멘헤라</b><span id="level">평온</span><strong><span id="amount">12</span><small>%</small></strong></div>
+      <div id="track" role="meter" aria-label="멘헤라 게이지" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12"><div id="fill"></div></div>
+    </div>
+    <svg id="crest" viewBox="0 0 128 96"><use href="#emblem"/></svg>
+  </section>
+  <nav id="utility" aria-label="환경 설정">
+    <button id="mute" aria-label="소리 끄기" title="소리 끄기 (M)"><svg><use href="#soundOn"/></svg></button>
+    <button id="full" aria-label="전체 화면" title="전체 화면 (F)"><svg><use href="#expand"/></svg></button>
+    <button id="settings" aria-label="설정 및 조작법" title="설정 및 조작법"><svg><use href="#gear"/></svg></button>
+    <button id="quit" class="deskOnly" aria-label="미라 종료" title="미라 종료"><svg><use href="#cross"/></svg></button>
+  </nav>
+  <div id="dock">
+    <div id="actions" role="group" aria-label="미라와 상호작용">
+      <button data-act="poke" title="찌르기 (1)"><i><svg><use href="#poke"/></svg></i>찌르기</button>
+      <button data-act="shake" title="흔들기 (2)"><i><svg><use href="#shake"/></svg></i>흔들기</button>
+      <button data-act="throw" title="던지기 (3)"><i><svg><use href="#fling"/></svg></i>던지기</button>
+      <button data-act="insult" title="막말하기 (4)"><i><svg><use href="#scold"/></svg></i>막말하기</button>
+      <button data-act="comfort" title="달래기 (5)"><i><svg><use href="#pat"/></svg></i>달래기</button>
+    </div>
+    <form id="message" autocomplete="off">
+      <svg class="chatIcon"><use href="#chat"/></svg>
+      <input id="words" placeholder="미라에게 말 걸기…" maxlength="100" aria-label="미라에게 보낼 말" enterkeyhint="send" autocomplete="off" spellcheck="false">
+      <button type="submit" aria-label="보내기" title="보내기 (Enter)"><svg><use href="#send"/></svg></button>
+    </form>
+  </div>
+  <button id="minimize" class="deskOnly" aria-label="조작 버튼 접기" title="조작 버튼 접기"><svg><use href="#arrow"/></svg></button>
+  <div id="notice" role="status"></div>
+  <div id="playerline"></div>
+  <dialog id="options" aria-labelledby="optionTitle">
+    <div class="head"><h1 id="optionTitle">설정</h1><button id="close" title="닫기" aria-label="닫기"><svg><use href="#cross"/></svg></button></div>
+    <div class="rows">
+      <label>소리 크기<input id="volume" type="range" min="0" max="100" step="1"></label>
+      <label>미라 크기<input id="size" type="range" min="55" max="135" step="1"></label>
+      <label>혼자 걸어 다니기<input id="roam" type="checkbox" role="switch"></label>
+      <label>화면 흔들림 줄이기<input id="calm" type="checkbox" role="switch"></label>
+      <label>휴대폰 진동<input id="buzz" type="checkbox" role="switch"></label>
+      <label>기기 흔들기 감지<input id="motion" type="checkbox" role="switch"></label>
+      <p id="sensorNote"></p>
+    </div>
+    <h2>유리 너머의 미라</h2>
+    <ul>
+      <li>미라를 잡았다 놓으면 바닥에 착지해요. 빠르게 놓으면 던질 수 있어요.</li>
+      <li>“이리 와”, “앉아”, “낮잠 자”, “손 흔들어”라고 말해 보세요.</li>
+      <li>미라가 내민 손바닥을 꾹 눌러 보세요.<span class="roomOnly"> 빈 유리를 두드리면 미라도 따라 해요.</span></li>
+      <li>머리 위를 가볍게 문지르면 쓰다듬을 수 있어요.</li>
+      <li>말과 행동에 따라 게이지가 변해요. 100%에 도달하면 미라가 폭주해요. 비명과 화면 효과가 나옵니다.</li>
+      <li class="keys">← → 걷기　↑ 점프　↓ 앉기　1–5 행동　Enter 대화</li>
+    </ul>
+    <div class="footer"><button id="center">가운데로 부르기</button><button id="reset">기억 초기화</button></div>
+  </dialog>
+</main>
+<script>/*ASSETS*/</script>
+<script>/*CODE*/</script>
+</body>
+</html>

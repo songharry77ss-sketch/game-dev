@@ -1,0 +1,21 @@
+[Script Info]
+Title: Return to Ithaca - The Last to Board
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+ScaledBorderAndShadow: yes
+WrapStyle: 2
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Story,Malgun Gothic,49,&H00F4FBFF,&H00F4FBFF,&H8C0A0805,&H51040302,-1,0,0,0,100,100,-1,0,1,2.0,3.5,8,26,26,140,1
+Style: Title,Malgun Gothic,61,&H00F5FCFF,&H00F5FCFF,&H820F0804,&H60050402,-1,0,0,0,100,100,1,0,1,1.8,3,8,24,24,159,1
+Style: Caption,Malgun Gothic,28,&H00A3D8FF,&H00A3D8FF,&H8C0F0804,&H60050402,-1,0,0,0,100,100,5,0,1,1.6,2,8,24,24,254,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.01,Story,,0,0,0,,{\fad(100,210)}트로이가 무너졌다.
+Dialogue: 0,0:00:02.07,0:00:04.34,Story,,0,0,0,,{\fad(135,250)}아직 한 명이\N돌아오지 않았다.
+Dialogue: 0,0:00:08.03,0:00:10.00,Title,,0,0,0,,{\fad(220,60)}이타카로의 귀환
+Dialogue: 0,0:00:08.27,0:00:10.00,Caption,,0,0,0,,{\fad(220,60)}마지막 승선자

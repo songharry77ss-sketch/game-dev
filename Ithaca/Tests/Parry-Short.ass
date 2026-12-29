@@ -1,0 +1,25 @@
+[Script Info]
+Title: Return to Ithaca | Shield drill
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+ScaledBorderAndShadow: yes
+WrapStyle: 2
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Body,Malgun Gothic,51,&H00F5FCFF,&H00F5FCFF,&H85100905,&H51040302,-1,0,0,0,100,100,0,0,1,2.2,3,8,32,32,159,1
+Style: Cue,Malgun Gothic,28,&H00A8D9FF,&H00A8D9FF,&H85100905,&H51040302,-1,0,0,0,100,100,3,0,1,1.6,2,8,32,32,111,1
+Style: Deck,Malgun Gothic,32,&H00A8D9FF,&H00A8D9FF,&H85100905,&H51040302,-1,0,0,0,100,100,2,0,1,2,2,8,32,32,228,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.93,Cue,,0,0,0,,{\fad(65,100)}숙련 난도   /   0.5배속
+Dialogue: 0,0:00:00.00,0:00:00.84,Body,,0,0,0,,{\fad(50,50)}칼끝을 보세요
+Dialogue: 0,0:00:00.86,0:00:02.02,Body,,0,0,0,,{\fad(45,60)}우클릭으로 쳐내고
+Dialogue: 0,0:00:02.05,0:00:03.93,Body,,0,0,0,,{\fad(55,105)}Q 한 번으로 반격
+Dialogue: 0,0:00:04.02,0:00:08.68,Cue,,0,0,0,,{\fad(80,90)}숙련 난도   /   실제 속도
+Dialogue: 0,0:00:04.06,0:00:05.74,Body,,0,0,0,,{\fad(80,125)}두 명 다 막을 수 있을까?
+Dialogue: 0,0:00:08.77,0:00:09.98,Body,,0,0,0,,{\fad(70,150)}이타카로의 귀환
+Dialogue: 0,0:00:08.80,0:00:09.98,Deck,,0,0,0,,{\fad(80,145)}반격 2회   ·   받은 피해 0

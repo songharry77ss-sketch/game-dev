@@ -1,0 +1,22 @@
+{
+  "name": "에테르 섬 · 신의 손길",
+  "short_name": "에테르 섬",
+  "lang": "ko",
+  "id": "./",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101e1b",
+  "theme_color": "#112723",
+  "description": "구석기부터 미래까지 섬의 주민을 지켜보고 그들의 기도에 응답하세요.",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {"src": "./aether-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./aether-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./aether-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "미르의 운명", "url": "./#mir", "description": "벼락을 맞은 미르의 운명을 정하세요."},
+    {"name": "은우의 길", "url": "./#eunwoo", "description": "한 곡의 노래로 아이의 첫 직업이 달라질까요?"}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "dependencies": {
+    "@fontsource-variable/noto-sans-kr": "^6.0.0",
+    "@fontsource/barlow-condensed": "^6.0.0",
+    "cannon-es": "^0.20.0",
+    "three": "^0.188.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "vite": "^8.4.6"
+  },
+  "name": "gangnam-drive",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "portable": "npm run build && node tools/portable.mjs",
+    "check:offline": "node tools/offline.mjs",
+    "check:journal": "node tools/journal-test.mjs",
+    "release:web": "npm test && npm run portable && npm run check:offline && npm run check:journal && node tools/release.mjs"
+  }
+}

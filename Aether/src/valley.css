@@ -1,0 +1,140 @@
+/* A muted bronze and dark walnut surround keeps the visible village bright. */
+:root{--gold:#f0d097;--line:#a98854;--body:#fff6e4;--soft:#c8c8bd;--mint:#abdc9e;--rose:#ff9f8c;--font:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;--serif:"Noto Serif KR","Batang","AppleMyungjo","Malgun Gothic",serif}
+html{background:#38351f;font-family:var(--font);font-variant-numeric:tabular-nums}
+#shade{background:linear-gradient(#14151178,transparent 15%,transparent 76%,#0d100f69),radial-gradient(ellipse farthest-corner,transparent 52%,#14110847)}
+#hud{font-weight:600;text-shadow:0 1px 2px #100e09,0 0 3px #100e0a55}
+.frame{background:linear-gradient(150deg,rgba(47,44,36,.93),rgba(24,25,22,.93) 60%,rgba(29,30,24,.94));border:1px solid #bb9a64;border-radius:9px;box-shadow:0 0 0 2px #130f0acc,0 5px 15px #0909025e,inset 0 0 0 2px #0f100e88,inset 0 0 0 3px #f3d29c2c,inset 0 1px #fce8b4}
+.realm{padding-inline:11px 16px;gap:10px}
+.realmText b,.panel h2{font-family:var(--serif);letter-spacing:.05em;font-weight:700}
+.realmText b{color:#fff5dd}
+.realmText small{font-weight:500;color:#ddd9cb}
+.realmText small i{background:#d6b780}
+.realm .badge{filter:drop-shadow(0 0 9px #ffc05642)}
+.stock strong{font-size:1.17em;line-height:1.19;font-weight:650;letter-spacing:.016em}
+.stock small{font-weight:500;font-size:.79em;letter-spacing:.02em}
+.stock.people small{color:#dbd3be}
+.stock.faith strong{color:#e4c0ff}
+.stock+.stock:after,.clock .frame button+button:after{background:linear-gradient(90deg,#0e0d0a,#e7d4a033)}
+.clock .frame button,.view .frame button{color:#f2ead7}
+.clock button[aria-pressed=true],.clock button:has(.stop){background:linear-gradient(#f9e1ad,#d3b170);color:#342b1a;box-shadow:inset 0 1px #fff3dc,inset 0 -1px #9b7846,0 1px 3px #080701}
+.rail button{gap:5px;letter-spacing:.025em;line-height:1.22}
+.feed{gap:2px;font-size:13px;text-shadow:0 1px 3px #111}
+.feed>span{padding-block:6px;background:linear-gradient(90deg,#15160fe8,#161911a6 80%,transparent);border-left:1px solid #d4bd898f;border-radius:2px}
+.feed>span:last-child{color:#ffe9bb}
+.icon,.building{filter:drop-shadow(0 1px 2px #06050390)}
+.dock{padding:8px 10px;gap:5px;align-items:stretch;background:linear-gradient(160deg,#28271ef5,#191b18ee 50%,#1c1b17f7)}
+.power{padding-top:1px;gap:5px;background:linear-gradient(#dbc59312,#120f0e30);border:1px solid #98845c59;border-radius:5px;box-shadow:inset 0 -2px 7px #100f0b48;color:#faf1dc;letter-spacing:.07em}
+.power kbd{top:5px;left:7px;font-size:10px;color:#b5ab98;font-family:Georgia,serif}
+.power[aria-pressed=true]{background:radial-gradient(ellipse at bottom,#916532ac,#5c4830a8 70%,#362a1a);box-shadow:inset 0 0 9px #ffdb865b,inset 0 0 0 2px #b08d5061,0 0 10px #cba8692e;border-color:#e9c37f;color:#ffdf9d}
+.power[aria-pressed=true]:before{top:-14px;width:8px;height:8px;border:1px solid #1b180b;background:#bd934f;box-shadow:inset 0 0 0 1px #ffe3a3}
+.power:is(:first-child,:nth-child(4)):after{background:linear-gradient(transparent,#b39567aa 35%,#b39567aa 65%,transparent);width:1px;right:-9px}
+.power:nth-child(3) .icon,.power:nth-child(5) .icon{filter:drop-shadow(0 0 6px #ffd59242)}
+.view .frame button+button{border-color:#524e3d}
+.view .help{font-family:Georgia,serif}
+.view .cinemaBtn{aspect-ratio:1}
+.cinemaBtn svg{width:24px;height:24px;stroke-width:1.75}
+.exitTour{display:none}
+#hud.cinematic>:not(.exitTour){display:none}
+#hud.cinematic .exitTour{position:absolute;display:flex;align-items:center;gap:6px;right:var(--right);top:var(--top);border-radius:30px;padding:10px 16px 10px 12px;background:#17191487;font-size:13px;border:1px solid #fff3d850;opacity:.72}
+.exitTour:hover{opacity:1!important}
+#hud.cinematic~#toast{display:none}
+#toast,#status{background:#181910df;color:#fff7d8;border-color:#a48d63}
+#tip,.panel{background:linear-gradient(155deg,#322f27fa,#191b18fb 70%);border-color:#bdae88;text-shadow:0 1px 1px #10100a}
+#tip .designBtn{background:#4c4332;border-color:#907952}
+#tip p{color:var(--soft)}
+#layer{background:#130e0354;backdrop-filter:blur(3px)}
+.panel{box-shadow:0 0 0 2px #11100ce0,0 18px 50px #0c0c07aa,inset 0 0 0 3px #28241d,inset 0 0 0 4px #dcc18533}
+.panel header{border-color:#a98d585e}
+.panel header button,.action,.segments button{background:linear-gradient(#4d483f,#37342c);border-color:#817356;box-shadow:inset 0 1px #dbbd891a,0 1px 2px #110e06d9;color:var(--body)}
+.panel .action.primary,.panel .segments button[aria-pressed=true]{box-shadow:inset 0 1px #ffe9c0,0 2px 2px #15120d;background:linear-gradient(#f6dba6,#d4b372);border-color:#d8b87e;color:#302310;text-shadow:none}
+.panel .action.danger{color:#ffbeaa;background:#502e23;border-color:#955849}
+.upgrade,.entry,.member,.note,.metrics>div+div{border-color:#a5a28d42;color:#f7f5e9}
+.panel small,.entry small,.member small,.profile small,.note{color:#d1d0c7}
+.content{scrollbar-color:#7f735e transparent}
+.eraBox,.explain,.panel select,.panel input,.switch,.track{background:#12130ec9;border-color:#625740}
+.track{border-color:#0f100d}
+.eraBox small,#search::placeholder{color:#c3bdad}
+.entry svg,.member svg{color:#a79983}
+.switch:before{background:#cfc6b6}
+.explain{color:#ecd7a9;border-left:2px solid #c4a367}
+.request{background:#56402870;border-color:#987652}
+.portrait{display:block;flex:0 0 auto;background-size:400% 400%;height:49px;width:49px;border-radius:50%;box-shadow:0 0 0 1px #c9aa66,0 0 0 3px #12120d,inset 0 0 10px #160d065e}
+.profile .portrait{height:80px;width:80px;margin:5px}
+#tracker{position:absolute;display:flex;align-items:center;gap:12px;top:calc(var(--top) + 84px);left:var(--left);padding:9px 12px 9px 15px}
+.watch{display:flex;align-items:center;gap:12px;text-align:left}
+.watch b{font-size:16px}
+.watch .portrait{width:46px;height:46px}
+.watch small{display:block;font-size:12px;color:#e3c896}
+#tracker svg{width:18px;color:#e6d9bd}
+.hasPrayer:after{background:#efcd8e;border:1px solid #413217;box-shadow:0 1px 4px #281b0c,inset 0 0 0 1px #ffe9ba;font-family:Georgia,serif}
+@media(hover:hover){
+  .entry:not(:disabled):hover,.member:hover{background:#887c5a33}
+  .power:hover .icon{transform:translateY(-2px) scale(1.04)}
+}
+@media(min-width:1231px){
+  .power{--size:46px}
+  .stock{--size:38px}
+  .stock strong{font-size:19px}
+  .rail button{--size:41px}
+}
+@media(max-width:1230px){
+  .stock{font-size:14px}
+  .feed{font-size:12px}
+}
+@media(max-width:1040px){
+  .stock{font-size:13px}
+  .feed{font-size:11px}
+}
+@media(max-width:890px) and (min-height:501px){
+  #tracker{top:calc(var(--top) + 131px)}
+  .stock{font-size:13px}
+}
+@media(max-width:600px) and (orientation:portrait){
+  .realm{padding:4px 8px;gap:4px}
+  .stock{font-size:clamp(10px,3.1vw,13px)}
+  .stock strong{font-weight:700}
+  .stock small{font-weight:500;font-size:.85em}
+  .feed{font-size:11px}
+  .dock{gap:3px;padding:6px}
+  .power{letter-spacing:.01em}
+  #tracker{max-width:74%;top:auto;bottom:calc(var(--bottom) + var(--dock) + 15px);padding:8px 10px;gap:8px}
+  .watch .portrait{width:40px;height:40px}
+  #hud:has(#tracker:not([hidden])) .feed{display:none}
+  .profile .portrait{height:63px;width:63px}
+}
+@media(max-height:500px),(max-width:890px) and (orientation:landscape){
+  .stock{font-size:10px}
+  .rail button{gap:2px}
+  .dock{gap:3px;padding:5px}
+  .power{font-size:10px;gap:2px}
+  .power[aria-pressed=true]:before{top:-10px}
+  .realm{gap:4px;padding:4px 7px}
+  .feed{font-size:10px}
+  #tracker{top:calc(var(--top) + 55px);padding:6px 8px}
+  .watch .portrait{width:32px;height:32px}
+  .watch b{font-size:12px}.watch small{font-size:10px}
+}
+@media(max-width:610px) and (orientation:landscape){
+  .stock{font-size:9px}
+}
+@media(max-width:350px){
+  .realm{padding-inline:10px}
+}
+@media(max-width:600px) and (orientation:portrait){
+  .view .cinemaBtn{width:47px;height:44px}
+  .view .help{display:none}
+  .feed{max-width:calc(100vw - 78px)}
+}
+@media(max-width:600px) and (orientation:portrait) and (max-height:740px){
+  .view .cinemaBtn{width:43px}
+  #hud .feed{max-width:calc(100vw - 200px)}
+}
+@media(min-width:601px) and (max-width:890px) and (min-height:501px){
+  #hud:has(#tip:not([hidden])) .view{display:none}
+}
+@media(max-width:715px) and (orientation:landscape){
+  .view .cinemaBtn{display:none}
+}
+@media(min-width:891px) and (max-width:1080px){
+  .view .help{display:none}
+}

@@ -1,0 +1,136 @@
+/* Quiet edges leave the hearth, faces and walking routes unobstructed. */
+:root{--gold:#f2ca81;--body:#f5f1df;--soft:#c4cebf;--mint:#b8e1bb;--ink:#13211f}
+#hud{--glass:rgba(12,26,24,.88);--fine:rgba(255,247,211,.18);text-shadow:0 1px 5px #06100ed6;letter-spacing:0}
+#shade{background:linear-gradient(180deg,#071311df 0,#07141197 65px,transparent 148px,transparent calc(100% - 166px),#05141188 calc(100% - 82px),#06120ff2 100%)}
+#game:has(.cinematic) #shade{opacity:.18}
+#hud .frame,#toast,#hud #status{border:0;border-radius:6px;box-shadow:0 3px 14px #080d0a33;background:var(--glass,#112320ef)}
+#hud svg{stroke-linecap:round;stroke-width:1.7}
+#hud .realm,#hud .stocks,#hud .clock .frame,#hud .view .frame,#hud .rail button,#hud .dock{background:none;box-shadow:none}
+#hud .badge{filter:none;color:#ffdf9b}
+#hud .badge svg{width:calc(.81 * var(--size));height:calc(.81 * var(--size));stroke-width:1.25}
+#hud .realmText b{letter-spacing:.035em}
+#hud .realmText small{color:#efe8d5}
+#hud .realmText em{color:#fff}
+#hud .stocks{padding-block:0}
+#hud .stock label{color:#f8eed9}
+#hud .stock.faith strong{color:#f0d9ff}
+#hud .stock+.stock:after,#hud .clock .frame button+button:after{background:var(--fine);width:1px;top:27%;bottom:27%}
+#hud .clock .frame{padding-inline:2px;align-self:center}
+#hud .clock .frame .speed{font-family:Georgia,serif}
+#hud .clock button[aria-pressed=true],#hud .clock button:has(.stop){background:transparent;color:#ffda8b;box-shadow:inset 0 -2px #ffda8b;border-radius:0}
+#hud .gear svg{width:min(var(--size),25px);height:min(var(--size),25px)}
+#hud #pause{width:12px;height:15px;border-width:0 4px}
+#hud #pause.stop{border:0}
+#hud .rail,#hud .view{border-radius:6px;background:var(--glass);gap:0;pointer-events:auto}
+#hud .rail button{gap:5px;letter-spacing:0;font-weight:500}
+#hud .rail button svg{width:clamp(19px,calc(var(--size)*.69),28px);height:clamp(19px,calc(var(--size)*.69),28px);stroke-width:1.5;color:#fdf5db}
+#hud .rail button+button:before{content:'';position:absolute;inset:0 23% auto;height:1px;background:var(--fine)}
+#hud .view .frame button+button{border-color:var(--fine)}
+#hud .view .help svg{width:21px}
+#hud #evolution{background:linear-gradient(90deg,#0a1a17d9,#0e1c18a6 85%,#09181471);border-radius:0 5px 5px 0;border-left:2px solid #eac588;box-shadow:none;font-weight:500}
+#hud .milestone b{font-weight:600}
+#hud .advance{height:3px;background:#fff4;box-shadow:none}
+#hud .advance i{background:#f3cb80;box-shadow:none}
+#hud .studyHint{color:#f5f0df}
+#hud .studyHint .icon,#hud .ready .studyHint:before{display:none}
+#hud .ready .studyHint{color:#ffda95}
+#hud .feed>span{background:linear-gradient(90deg,#0e1713a6,transparent);border:0;padding:4px 12px 4px 8px;color:#f1eee6;font-weight:500}
+#hud .feed>span:last-child{color:#ffe3ae}
+#hud .feed .icon{display:none}
+#hud .feed>span:before{content:"";background:currentColor;width:8px;height:1px;flex:none}
+#hud .feed.prayerCall{width:fit-content;min-height:46px;grid-template-columns:minmax(0,1fr) 16px;align-items:center;column-gap:10px;row-gap:1px;line-height:1.3;background:linear-gradient(95deg,#111e18f5,#10241dec);border-left:2px solid #ffc567;border-radius:0 5px 5px 0;padding:6px 12px}
+.prayerCall :is(b,em){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prayerCall b{color:#ffda8c;font-size:14px}
+.prayerCall em{font:500 12px/1.35 "Malgun Gothic",sans-serif;color:#f7f1db}
+.prayerCall svg{grid-column:2;grid-row:1/3;width:16px;height:16px;color:#ffda8c}
+@media(max-width:380px){#hud .feed.prayerCall{column-gap:4px;padding-inline:8px;min-width:108px}}
+#hud:has(#tip:not([hidden]),#tracker:not([hidden]),.century:not([hidden])) .prayerCall{display:none}
+#hud .power{border:0;box-shadow:none;background:none;border-radius:0;letter-spacing:0;font-weight:500;text-shadow:0 1px 4px #070f0c}
+#hud .power kbd{font:italic 11px Georgia,serif;color:#ece8d2bd;top:1px;left:2px}
+#hud .power .icon{filter:drop-shadow(0 2px 5px #060e0cee)}
+#hud .power[aria-pressed=true]{color:#ffda94}
+#hud .power[aria-pressed=true]:before{inset:auto 18% -6px;transform:none;width:auto;height:2px;box-shadow:none;border:none;background:currentColor}
+#hud .power:is(:first-child,:nth-child(4)):after{background:var(--fine);height:57%}
+#hud .power[aria-pressed=true] .icon{transform:translateY(-2px) scale(1.11)}
+#hud #tracker{border-left:2px solid var(--gold);border-radius:0 6px 6px 0}
+#hud #tracker .portrait{box-shadow:0 0 0 1px #fff4}
+#hud #tracker .watchMood{color:#b8debf}
+#hud #tip{box-shadow:0 0 0 1px var(--fine)}
+#hud #status{top:calc(var(--top) + 76px);font-weight:500}
+#toast{background:#102420ed;color:#fff3d9;font-weight:500}
+#toast.warn{color:#ffbaaf}
+@media(hover:hover){
+ #hud :is(.view button,.clock button,.rail button,.stock,.realm,.power):hover{color:#ffdf99;background-color:#fff1;filter:none;border-radius:4px}
+ #hud .power:hover .icon{transform:translateY(-3px) scale(1.08)}
+}
+@media(min-width:1231px) and (min-height:501px){
+ #hud .realm{padding-left:2px}
+ #hud .stock{--size:32px;gap:11px}
+ #hud .rail button{height:71px;width:65px;font-size:13px}
+ #hud .rail{right:calc(var(--right) - 3px)}
+ #hud .view{bottom:calc(var(--bottom) + 8px)}
+ #hud .clock .gear{align-self:center}
+ #hud .power{font-size:15px}
+ #hud .dock{padding-bottom:4px}
+}
+@media(max-width:890px) and (orientation:portrait){
+ #shade{background:linear-gradient(#071310f2,#071712b3 95px,transparent 170px,transparent calc(100% - 135px),#04130fb0 calc(100% - 58px),#071310fc)}
+ #hud .feed>span:not(:last-child){display:none}
+ #hud .feed>span{background:var(--glass);padding:6px 10px;border-radius:3px}
+ #hud .rail{top:calc(var(--top) + 124px);transform:none}
+ #hud .rail button{font-size:11px;gap:3px}
+ #hud .clock button.speed{font-size:16px}
+ #hud .clock .gear svg{width:21px;height:21px}
+ #hud .stock+.stock:after{top:19%;bottom:19%}
+ #hud #status{inset:auto auto calc(var(--bottom) + var(--dock) + 11px) 50%}
+ /* A paused or restored island still needs a tappable prayer. */
+ #hud:has(#status:not([hidden])) .feed:not(.prayerCall),#hud:has(#tracker:not([hidden])) #status,#hud:has(#tip:not([hidden])) #status{display:none}
+ #hud:has(.prayerCall:not([hidden])) #status{bottom:calc(var(--bottom) + var(--dock) + 72px)}
+ #hud .dock{padding-inline:1px}
+ #hud .power{gap:3px}
+ #hud .power kbd{display:none}
+ #hud .power[aria-pressed=true]:before{bottom:-4px}
+}
+@media(max-height:500px),(max-width:890px) and (orientation:landscape){
+ #hud .rail button{gap:2px}
+ #hud .rail button svg{height:18px;width:18px}
+ #hud .gear svg{width:17px;height:17px}
+ #hud .power kbd{display:none}
+ #hud .power[aria-pressed=true]:before{bottom:-3px}
+ #hud #status{top:calc(var(--top) + 50px)}
+ #hud .view button{font-size:10px}
+ #hud .feed>span:not(:last-child){display:none}
+}
+@media(max-height:740px) and (orientation:portrait){
+ #hud #status{left:var(--left);transform:none;max-width:calc(100vw - 198px);padding:7px 10px;font-size:12px}
+ #hud .feed{max-width:calc(100vw - 198px)}
+ #hud:has(#tracker:not([hidden])) .view{bottom:calc(var(--bottom) + var(--dock) + 128px)}
+ #hud .rail button{height:45px}
+ #hud .rail button svg{height:18px;width:18px}
+}
+@media(max-height:630px) and (orientation:portrait){
+ #hud:has(#tracker:not([hidden])) .view{bottom:calc(var(--bottom) + var(--dock) + 12px);flex-direction:column}
+ #hud:has(#tracker:not([hidden])) .view .frame{flex-direction:column}
+ #hud:has(#tracker:not([hidden])) .view .cinemaBtn{display:none}
+ #hud:has(#tracker:not([hidden])) .view button{height:37px}
+ #hud #tracker{gap:5px;padding-inline:8px}
+ #hud #tracker .watch{gap:7px}
+ #hud #tracker .watch small{max-width:42vw;font-size:11px}
+}
+@media(pointer:coarse){
+ #hud .power kbd{display:none}
+}
+#hud .gear.saveWarning{position:relative}
+#hud .gear.saveWarning::after{
+ content:'!';position:absolute;right:0;top:0;display:grid;place-items:center;
+ width:15px;height:15px;border-radius:50%;background:#fcd789;color:#392014;
+ font:bold 12px/1 system-ui;box-shadow:0 0 0 1px #241d16;pointer-events:none
+}
+#recordControls p[role=alert]{color:#ffe3a1}
+#evolution:has(#eraArrival:not([hidden]))>:not(#eraArrival){visibility:hidden}
+#eraArrival{position:absolute;inset:0;display:grid;align-content:center;gap:4px;border-radius:inherit;background:#1c322bf0;padding-inline:9%;line-height:1.22}
+#eraArrival b{font-size:1.12em;color:#ffdb90}
+#eraArrival small{font-size:1em;color:#f5f6ea;word-break:keep-all}
+@media(orientation:landscape) and (max-height:560px){
+ #hud #tracker.edgeLot{left:auto;right:calc(var(--right) + 54px);max-width:49vw;border-left:0;border-right:2px solid var(--gold);border-radius:6px 0 0 6px}
+}

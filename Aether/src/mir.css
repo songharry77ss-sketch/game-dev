@@ -1,0 +1,60 @@
+#hud .storyLinks.storyLinks{background:#102420ef;gap:0;padding:0;max-width:calc(100% - var(--left) - 163px)}
+#hud .storyLinks button{
+ display:flex;align-items:center;justify-content:center;color:inherit;font:inherit;
+ height:100%;gap:5px;padding:0 11px;min-width:0;white-space:nowrap
+}
+#hud .storyLinks .mirGate{color:#fff6da;position:relative}
+#hud .storyLinks .mirGate svg{color:#ffce80}
+#hud .storyLinks .mirGate::before{content:'';position:absolute;left:0;top:25%;height:50%;width:1px;background:#dcc6a25c}
+#hud .storyLinks button:hover{background:#345749;border-radius:4px}
+#roads[data-story=mir] [hidden]{display:none}
+#roads[data-story=mir] .roadScene{gap:12px}
+#roads[data-story=mir] .roadScene .roadActions button[data-mir=skip]{border:0;background:none;color:#f1dfba;font-size:14px;min-height:42px}
+#roads[data-story=mir] .roadActions button[data-mir=care],#roads[data-story=mir] .roadActions button[data-mir=again]{text-shadow:none}
+#roads[data-story=mir] [data-mir=care]{background:#f7d9a0;color:#132621;border-color:#fae9bf}
+#roads[data-story=mir] [data-mir=care] svg{color:#563921}
+#roads[data-story=mir] [data-mir=bolt]{background:#382c30db;border-color:#ce9888}
+#roads[data-story=mir] .roadActions i{font-size:12px;font-style:normal}
+#roads[data-story=mir] .roadActions button{position:relative}
+#roads[data-scene=mir-later] [data-mir=again],#roads[data-story=mir] [data-mir=later]{color:#1d271f;background:#ffd99f;text-shadow:none}
+#roads[data-scene=mir-later] .roadNote{word-break:keep-all;text-wrap:balance;color:#ffe3b7}
+#roads[data-story=mir] .roadActions button:hover{filter:brightness(1.14)}
+#roads .mirLedger{display:flex;max-width:420px;margin:13px auto 0}
+#roads .mirLedger span{flex:1;display:block;color:#dbddcf;font-size:13px}
+#roads .mirLedger span+span{border-left:1px solid #e4c58d5c}
+#roads .mirLedger b{display:block;font-size:21px;color:#fffaed}
+#roads .mirLedger .current b{color:#ffd997}
+@media(max-width:600px){
+ #hud .storyLinks.storyLinks{max-width:calc(100% - var(--left) - 127px)}
+ #hud .storyLinks button{padding:0 8px}
+ #hud .storyLinks button svg{height:15px;width:15px}
+ #roads[data-scene=mir-choice] .roadActions{gap:6px}
+ #roads[data-scene=mir-choice] .roadActions button{flex-direction:column;padding:9px 0 7px;font-size:13px;gap:4px;min-height:65px}
+ #roads[data-scene=mir-choice] .roadActions button[data-mir=care]{flex:1.24}
+ #roads[data-scene=mir-choice] .roadActions i{position:absolute;right:6px;top:3px}
+ #roads[data-story=mir] .mirLedger{margin-top:8px}
+ #roads[data-story=mir] .mirLedger b{font-size:17px}
+}
+@media(max-width:380px) and (orientation:portrait){
+ #hud .storyLinks button{padding:0 8px;min-width:55px}
+ #hud .storyLinks button span span{display:none}
+ #roads[data-scene=mir-choice] .roadActions button{font-size:12px}
+ #roads[data-scene=mir-choice] .roadActions button svg{display:block}
+}
+@media(max-height:650px){
+ #roads[data-story=mir] .roadScene{gap:7px;bottom:max(12px,env(safe-area-inset-bottom))}
+ #roads[data-story=mir] h3{margin:0 0 2px;font-size:18px}
+ #roads[data-story=mir] .roadNote{font-size:11px}
+ #roads[data-story=mir] .roadContent p{font-size:13px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #roads[data-story=mir] .roadScene{bottom:auto;gap:6px}
+ #roads[data-story=mir] .roadActions button{min-height:38px;flex-direction:row}
+ #roads[data-story=mir] .roadActions{flex-direction:column}
+ #roads[data-story=mir] .mirLedger{margin-top:4px}
+ #roads[data-story=mir] .mirLedger b{font-size:16px}
+ #roads[data-story=mir] .roadNote{display:none}
+ #roads[data-scene=mir-later] .roadNote{display:block}
+ #roads[data-scene=mir-end] .roadActions{flex-direction:row;flex-wrap:nowrap}
+ #roads[data-scene=mir-end] .roadActions button{padding:4px;font-size:12px}
+}

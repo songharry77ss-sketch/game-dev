@@ -1,0 +1,28 @@
+.panel .proposals{margin:12px 0;border-block:1px solid #e4cc9436;padding:10px 0;grid-column:1/-1}
+.proposals .leadHead,.leadList{display:flex;align-items:center}
+.panel .leadHead{justify-content:space-between;margin-bottom:8px;color:var(--body)}
+.panel .leadHead strong{font-size:14px}
+.panel .leadHead small{font-weight:500;font-size:12px}
+.panel .leadList{gap:6px}
+.panel .leadList button{flex:1;min-width:0;display:flex;align-items:center;flex-flow:column;background:#b2c6b809;border:1px solid #fbe6b21c;padding:7px 3px;border-radius:5px;gap:1px}
+.panel .leadList .portrait,.panel .lastResearch .portrait{width:43px;height:43px;border-radius:50%;margin:0 auto 3px;flex-shrink:0}
+.panel .leadList b,.panel .leadList small,.panel .leadList em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;max-width:100%;font-size:13px}
+.panel .leadList small{font-size:12px}
+.panel .leadList em{font-size:13px;color:var(--mint);background:none;padding:0;margin-top:4px;font-style:normal}
+.panel .leadList button:hover{background:#613c1d45}
+.panel .leadList button[aria-pressed=true]{border-color:#ecc88c;background:#7b572b52;color:#ffe3a6}
+.panel .proposals .leadNote{font-size:13px;line-height:1.58;margin:9px 0 0;color:#f0d6a8;word-break:keep-all}
+.panel .lastResearch{display:flex;align-items:center;text-align:left;gap:9px;padding:9px 0;width:100%;font-size:13px;word-break:keep-all}
+.panel .lastResearch small{display:block;color:var(--gold);margin:0 0 3px}
+.panel .lastResearch svg{height:15px;width:15px;margin-left:auto;flex:none}
+@media(max-height:670px) and (orientation:portrait),(max-width:359px){
+ .panel .leadList .portrait{width:32px;height:32px}
+ .panel .leadList small,.panel .leadList em{font-size:11px}
+ .panel .leadList button{padding-block:4px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .panel .leadList button{display:grid;grid-template-columns:auto 1fr;align-items:center;text-align:left;gap:0 6px}
+ .panel .leadList .portrait{grid-row:1/4;margin:0;width:37px;height:37px}
+ .panel .leadList em{margin:0;font-size:12px}
+ .panel .proposals{margin-block:5px}
+}

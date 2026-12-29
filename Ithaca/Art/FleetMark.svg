@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <g fill="none" stroke="#e6c186" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- broken concentric rings -->
+    <circle cx="60" cy="60" r="54" stroke-dasharray="62.82 22" stroke-dashoffset="73.82"/>
+    <circle cx="60" cy="60" r="48" stroke-dasharray="57.4 18" stroke-dashoffset="66.4"/>
+
+    <!-- cardinal navigator diamonds -->
+    <path d="M114,55 L119,60 L114,65 L109,60 Z"/>
+    <path d="M60,1 L65,6 L60,11 L55,6 Z"/>
+    <path d="M6,55 L11,60 L6,65 L1,60 Z"/>
+    <path d="M60,109 L65,114 L60,119 L55,114 Z"/>
+
+    <!-- mast and finial -->
+    <line x1="60" y1="60" x2="60" y2="31"/>
+    <circle cx="60" cy="28.5" r="1.8"/>
+
+    <!-- yard with furled sail -->
+    <line x1="46" y1="38" x2="74" y2="38"/>
+    <ellipse cx="60" cy="38" rx="15" ry="3"/>
+    <line x1="50" y1="35.3" x2="50" y2="40.7"/>
+    <line x1="55" y1="35.3" x2="55" y2="40.7"/>
+    <line x1="65" y1="35.3" x2="65" y2="40.7"/>
+    <line x1="70" y1="35.3" x2="70" y2="40.7"/>
+
+    <!-- hull: deck, stern and prow posts, belly -->
+    <line x1="36" y1="60" x2="84" y2="60"/>
+    <path d="M36,60 C32,59 30,56 31,51"/>
+    <path d="M84,60 C88,59 90,56 89,51"/>
+    <path d="M36,60 Q60,74 84,60"/>
+
+    <!-- oars -->
+    <line x1="42" y1="63" x2="39" y2="69"/>
+    <line x1="48" y1="65.3" x2="45" y2="71"/>
+    <line x1="54" y1="66.6" x2="51" y2="72.5"/>
+    <line x1="66" y1="66.6" x2="69" y2="72.5"/>
+    <line x1="72" y1="65.3" x2="75" y2="71"/>
+    <line x1="78" y1="63" x2="81" y2="69"/>
+
+    <!-- two short waves -->
+    <path d="M40,78 q5,-4 10,0 t10,0 t10,0 t10,0"/>
+    <path d="M44,84 q4,-3 8,0 t8,0 t8,0 t8,0"/>
+  </g>
+</svg>

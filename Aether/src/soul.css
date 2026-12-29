@@ -1,0 +1,94 @@
+.moodNow{padding:12px 14px 14px;background:linear-gradient(130deg,#141913,#201e17);border:1px solid #706042;border-radius:8px;margin:14px 0 0}
+.moodNow.injured{border-color:#b97966;background:linear-gradient(115deg,#341b17,#201d1b)}
+.moodNow>div:first-child,.lifeRow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.panel .moodNow p{color:#eddfbc;font-size:14px;margin:4px 0 12px}
+.moodNow em{font-size:13px;font-weight:700;color:var(--mint)}
+.moodNow.injured em{color:#ffc4a7}
+.soulMeters{display:grid;grid-template-columns:1fr 1fr 1.18fr;gap:14px}
+.soulMeters span{font-size:12px;font-weight:500;color:#d9d4c5}
+.soulMeters b{float:right}
+.soulMeters i,.soulMeters u{display:block;height:5px;border-radius:4px}
+.soulMeters i{background:#080905;margin-top:4px}
+.actions.dailyLinks{margin:8px 0}
+#layer .panel .orderChoices.young{grid-template-columns:1fr 1fr}
+#layer .panel .orderChoices.young .action{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;font-size:14px}
+#layer .panel .orderChoices.young [hidden]{display:none}
+#layer .panel .orderChoices.school{grid-template-columns:repeat(3,1fr)}
+#layer .panel .orderChoices.school [hidden]{display:none}
+#earlyYears{margin:6px 0 13px}
+#earlyYears button{display:flex;align-items:center;gap:3px;color:var(--mint);font-size:14px;padding:6px 0}
+#earlyYears svg{height:15px;width:15px}
+#apprentice{margin:15px 0 20px}
+#apprentice .marks{display:flex;gap:4px;margin:4px 0 7px}
+#apprentice .marks i{background:#a1b9b331;height:4px;flex:1;border-radius:4px}
+#apprentice .marks i.done{background:#d4b577}
+#apprentice small{display:block;line-height:1.55}
+#apprentice>div:last-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px}
+#apprentice .action{display:inline-flex;align-items:center;gap:2px;min-height:39px;padding:6px 0;font-size:13px;color:var(--mint)}
+#apprentice svg{width:15px;height:15px}
+.dailyLinks svg{width:15px;height:15px}
+.orderChoices,.moodChoices{display:grid;gap:6px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.panel .orderChoices button{padding:8px 0;flex-flow:column;--size:26px;font-size:12px;gap:5px}
+.panel .orderChoices .activeOrder{background:#4e4330;border-color:#f3d192;color:#ffe6ae}
+.panel .moodChoices{grid-template-columns:repeat(4,1fr) 1.55fr}
+.panel .moodChoices .action{padding:4px 2px;font-size:13px;white-space:normal;word-break:keep-all}
+.panel .moodChoices [aria-pressed=true]{background:#efd49e;border-color:#f4dfa7;color:#24170d;text-shadow:none}
+.lifeRow{border-bottom:1px solid #7f724b77;padding:8px 0;word-break:keep-all}
+.lifeRow b{text-align:right;overflow-wrap:anywhere}
+.panel .profile.intimate .portrait{width:60px;height:60px}
+.panel .profile.intimate{margin-bottom:7px}
+.panel .actionNote,.panel #mindDetail{color:#ffe3b4;font-size:13px;margin:8px 0 4px}
+.panel.lifePanel{width:min(478px,100%)}
+.panel.lifePanel h3{margin:14px 0 7px}
+#intentions{margin-top:13px;padding-bottom:4px;border-bottom:1px solid #d4e4c21c;word-break:keep-all;overflow-wrap:anywhere}
+#intentions .cause{display:block;padding:6px 0 0 8px;border-top:1px solid #d4e4c21c;color:var(--gold);font-size:12px}
+#intentions .decision{display:flex;gap:12px;align-items:baseline;font-size:15px}
+#intentions .decision b{font-size:13px;color:var(--gold);white-space:nowrap}
+.panel #intentions p{color:#f2e3c5;margin:4px 0;font-size:14px}
+#layer .panel #motive:empty{display:none}
+#motive .unspoken{margin:0;color:#f2e3c5;line-height:1.6;font-size:14px}
+#motive .unspoken b{margin-right:6px;color:var(--gold);font-size:13px}
+#layer .panel .thoughtSource{margin-left:4px;color:var(--soft);font-size:11px;font-weight:400;white-space:nowrap}
+.panel .recollection{display:flex;align-items:center;text-align:left;gap:9px;width:100%;min-height:48px;padding:8px 0}
+.panel .recollection+.recollection{border-top:1px solid #d4e4c21c}
+.panel .recollection .portrait{width:38px;height:38px;flex:none;border-radius:50%}
+.recollection svg{width:15px;height:15px;flex:none;color:var(--gold)}
+.sharedMoment{flex:1;min-width:0;display:grid;gap:2px;line-height:1.55;font-size:13px;word-break:keep-all;overflow-wrap:anywhere}
+.sharedMoment>span:first-child{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px}
+.sharedMoment b,.sharedMoment .eventTitle{color:var(--gold)}
+.sharedMoment b{font-size:14px}
+.sharedMoment .echoLine{font-size:13px;color:#bdd3c8;line-height:1.6}
+.sharedMoment .eventTitle::after{content:" ·"}
+.sharedMoment em,.panel .sharedMoment small{font-size:12px;font-style:normal}
+.sharedMoment .closer{color:var(--mint)}
+.sharedMoment .apart{color:var(--rose)}
+button.recollection:hover .sharedMoment b{text-decoration:underline;text-underline-offset:3px}
+.panel .member .personNow{display:block;font-size:12px;color:#edcd92}
+.member em{max-width:32%;font-style:normal;overflow-wrap:anywhere}
+#tracker .watch small{height:auto;line-height:1.55}
+#tracker .watch .watchMood{color:#b5dcb0}
+#tracker .watch .urgent{color:#ffb898}
+#tracker .watch span{max-width:min(235px,50vw)}
+#tracker .watch{overflow:hidden}
+#tracker .watch .dailyShortcut{margin-top:3px;color:var(--gold)}
+#tracker .watch span>b{vertical-align:middle}
+@media(max-width:500px){
+ .moodNow{padding:9px 10px 11px;margin-top:8px}
+ .soulMeters{gap:8px}
+ .soulMeters span{font-size:11px}
+ .panel .moodNow p{font-size:13px;margin:5px 0 9px}
+ .panel .orderChoices .action{font-size:11px;--size:23px}
+ .panel .moodChoices .action{font-size:12px}
+ .panel .profile.intimate .portrait{width:50px;height:50px}
+}
+@media(max-width:355px){
+ .panel .recollection .portrait{width:32px;height:32px}
+ .panel .moodChoices .action{font-size:11px}
+ .orderChoices,.moodChoices{gap:4px}
+ .soulMeters span{font-size:10px}
+ .panel .member .personNow{font-size:11px}
+}
+@media(max-height:500px){
+ #tracker .watch .watchMood{display:none}
+ .panel .orderChoices .action{flex-direction:row;--size:15px;font-size:11px}
+}

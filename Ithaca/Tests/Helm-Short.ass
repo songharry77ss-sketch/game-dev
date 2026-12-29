@@ -1,0 +1,32 @@
+[Script Info]
+Title: Ithaca - Seven passages
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+ScaledBorderAndShadow: yes
+WrapStyle: 2
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Course,Malgun Gothic,33,&H00A0DAFF,&H00A0DAFF,&H95130C06,&H67080503,-1,0,0,0,100,100,3,0,1,1.6,2,8,34,34,136,1
+Style: Call,Malgun Gothic,51,&H00F5FCFF,&H00F5FCFF,&H9B100905,&H50040302,-1,0,0,0,100,100,0,0,1,2.3,3.2,8,35,35,192,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.40,Course,,0,0,0,,{\fad(50,130)}첫 항해   /   30초
+Dialogue: 0,0:00:00.00,0:00:04.40,Call,,0,0,0,,{\fad(50,130)}암초 일곱 곳,\N한 번도 안 부딪힐까?
+Dialogue: 0,0:00:04.66,0:00:08.36,Course,,0,0,0,,{\fad(90,130)}물길   02 / 07
+Dialogue: 0,0:00:04.66,0:00:08.36,Call,,0,0,0,,{\fad(90,130)}오른쪽 불빛 사이로
+Dialogue: 0,0:00:08.66,0:00:12.34,Course,,0,0,0,,{\fad(90,130)}물길   03 / 07
+Dialogue: 0,0:00:08.66,0:00:11.90,Call,,0,0,0,,{\fad(90,130)}왼쪽으로 짧게
+Dialogue: 0,0:00:12.66,0:00:16.39,Course,,0,0,0,,{\fad(90,130)}물길   04 / 07
+Dialogue: 0,0:00:13.23,0:00:16.39,Call,,0,0,0,,{\fad(90,130)}다음 입구가 보이나요?
+Dialogue: 0,0:00:16.66,0:00:20.39,Course,,0,0,0,,{\fad(90,130)}물길   05 / 07
+Dialogue: 0,0:00:16.66,0:00:19.30,Call,,0,0,0,,{\fad(90,130)}왼쪽 끝에 있습니다
+Dialogue: 0,0:00:20.66,0:00:24.38,Course,,0,0,0,,{\fad(90,130)}물길   06 / 07
+Dialogue: 0,0:00:20.66,0:00:23.85,Call,,0,0,0,,{\fad(90,130)}다시 가운데로
+Dialogue: 0,0:00:24.66,0:00:28.19,Course,,0,0,0,,{\fad(90,130)}물길   07 / 07
+Dialogue: 0,0:00:24.66,0:00:28.19,Call,,0,0,0,,{\fad(90,130)}마지막은 오른쪽!
+Dialogue: 0,0:00:28.36,0:00:30.00,Course,,0,0,0,,{\fad(95,180)}이번 기록   ·   도움 0회
+Dialogue: 0,0:00:28.36,0:00:30.00,Call,,0,0,0,,{\fad(95,180)}이타카로의 귀환

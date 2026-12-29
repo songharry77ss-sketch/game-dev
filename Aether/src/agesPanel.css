@@ -1,0 +1,146 @@
+/* The overview and the active timeline entry use the same landscape as
+   the camera tour. Keep the image dimensions fixed while a new age loads. */
+.panel .eraBox{padding:0;overflow:hidden;border-color:#a68a57}
+.panel .ageHero,.ageView{display:flex;align-items:flex-end;text-align:left;width:100%;position:relative}
+.panel .ageHero{
+  isolation:isolate;overflow:hidden;border-radius:7px 7px 0 0;min-height:116px;
+  padding:14px;gap:8px;justify-content:space-between;
+  background:#393728;text-shadow:0 1px 4px #0a0a09
+}
+.ageHero img,.ageHero:after,.ageThumb img,.ageThumb:after{
+  pointer-events:none;position:absolute;inset:0;display:block;width:100%;height:100%;z-index:-1;object-fit:cover
+}
+.ageHero img{object-position:50% 49%}
+.ageHero:after{content:"";background:linear-gradient(0deg,#110f0aef,#100e093d 65%,transparent),linear-gradient(90deg,#1613077a,transparent 70%)}
+.panel .ageHeroMain{display:grid;text-align:left;gap:2px;min-width:0}
+.panel .ageHeroMain small{font-size:12px;color:#ffe4ae;text-align:left;margin:0;word-break:keep-all}
+.panel .ageHeroMain b{font:700 23px/1.28 var(--serif);letter-spacing:.04em;color:#fff8e8;word-break:keep-all}
+.panel .ageLink{
+  font-size:13px;font-weight:700;color:#ffe3a8;display:inline-flex;align-items:center;
+  gap:6px;white-space:nowrap;line-height:1.4;padding:8px 10px;
+  border-radius:6px;border:1px solid #c4a263a3;background:#191711b8
+}
+.panel .ageLink svg,.ageThumb svg{width:16px;height:16px;color:inherit;stroke-width:2}
+.panel .ageProgress{padding:10px 13px 13px}
+.ageProgress>div:first-child,.studyName,.studyBuy{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ageProgress>div:first-child{justify-content:space-between;line-height:1.35;gap:4px}
+.ageProgress .track{margin-top:7px;height:8px;border:1px solid #89775763}
+.panel .ageProgress b{color:var(--gold);font-size:13px}
+.panel .ageProgress small{margin:0;white-space:nowrap}
+.ageProgress #exp{color:var(--body)}
+.panel .upgrade>.icon{--size:43px;margin-inline:5px}
+.panel .upgrade .price span{white-space:nowrap}
+.panel .price .low{color:var(--rose)}
+
+.panel.historyPanel{width:min(548px,100%)}
+.historyPanel .content{--inset:17px;padding:0 var(--inset) var(--inset)}
+.historyPanel .agesHead{
+  position:sticky;top:0;z-index:1;isolation:isolate;background:linear-gradient(#302e26,#27261e);
+  margin:0 calc(-1 * var(--inset));padding:12px var(--inset) 9px;
+  border-bottom:1px solid #9e85595e;box-shadow:0 6px 10px #110e0933
+}
+.panel .agesHead .ageProgress{padding:0}
+.studyStock{display:flex;align-items:center;margin-top:8px;font-weight:650;font-size:13px}
+.studyStock>span{--size:21px;display:flex;align-items:center;justify-content:center;gap:6px;flex:1}
+.studyStock>span+span{border-left:1px solid #a88c584f}
+.ageLine{list-style:none;padding:0 0 0 18px;margin:12px 0 0}
+.ageNode{position:relative;padding:0 0 11px}
+.ageNode:before,.ageNode:after{content:"";position:absolute;pointer-events:none}
+.ageNode:before{width:1px;left:-13px;top:0;bottom:0;background:#967e53}
+.ageNode:first-child:before{top:22px}
+.ageNode:last-child:before{bottom:auto;height:22px}
+.ageNode:after{top:18px;left:-17px;width:7px;height:7px;transform:rotate(45deg);background:#dbb875;border:1px solid #d0b57b}
+.ageNode.upcoming:before{background:#8f806363}
+.ageNode.upcoming:after{background:#27261e;border-color:#93815f}
+.ageNode.current:after{background:#ffdc89;box-shadow:0 0 0 2px #241910,0 0 0 3px #d7a856,0 0 14px #ffc25e}
+.ageChapter{background:#191913a6;border:1px solid #a68d5e54;border-radius:8px}
+.ageNode.current .ageChapter{border-color:#bc9559;background:linear-gradient(112deg,#342e20,#211f1a 68%)}
+.ageNode.current .ageHero{min-height:134px}
+.panel .ageChapter p{margin:8px 13px 10px;line-height:1.55}
+.panel .ageStory{color:#f0e6d2}
+.panel .agePerk{display:flex;gap:8px;align-items:baseline;color:#ead9b7;font-size:12px}
+.agePerk span{flex:none;color:var(--mint);font-weight:700}
+.upcoming .agePerk span{color:#b3ac9a}
+.ageView{gap:13px;align-items:center;padding:10px 12px 1px}
+.ageThumb{
+  position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:center;width:29%;
+  min-width:95px;height:82px;overflow:hidden;border-radius:5px;border:1px solid #a98b555c;background:#494336
+}
+.ageThumb:after{content:"";background:linear-gradient(transparent 46%,#100d05d9)}
+.ageThumb span{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;margin:0 0 6px;text-shadow:0 1px 3px #120f07}
+.ageCopy{display:grid;flex:1;gap:2px;line-height:1.45;word-break:keep-all}
+.ageCopy b{font:700 17px/1.5 var(--serif)}
+.ageCopy>span{font-size:13px;color:var(--gold)}
+.ageCopy small,.studyDone{display:flex;gap:5px;align-items:center}
+.ageCopy small svg,.studyDone svg{width:14px;height:14px}
+.panel .passed .ageCopy small,.studyDone{color:var(--mint)}
+.studyDone{margin:10px 13px;font-size:12px}
+.study{
+  margin:0 13px 12px;padding:11px 0 0;border-top:1px solid #9f896847;
+  --size:19px;font-size:13px;line-height:1.45
+}
+.studyName strong{font-size:15px;color:var(--body)}
+.panel .studyName small{font-size:12px}
+.panel .studyName em{margin-left:auto;font-size:13px;white-space:nowrap}
+.panel .study p{margin:4px 0 10px}
+.studyBuy{justify-content:space-between}
+.studyBuy .price{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px}
+.studyBuy .price span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.panel .studyBuy button{min-height:42px;min-width:90px;margin-left:auto}
+.panel .studyBuy button:disabled{opacity:.68;background:#403e34;border-color:#83714e;box-shadow:none;color:#e5dac4}
+.panel .ageFoot{margin:4px 0 0 18px;color:#bcb7a8;font-size:12px}
+.panel .ageHero:focus-visible,.panel .ageView:focus-visible{outline-offset:-3px;border-radius:7px}
+@media (max-width:480px){
+  .historyPanel .content{--inset:12px}
+  .ageLine{padding-left:14px}
+  .ageNode:before{left:-10px}
+  .ageNode:after{left:-14px}
+  .panel .ageHero{min-height:106px;padding:11px}
+  .ageNode.current .ageHero{min-height:112px}
+  .panel .ageHeroMain b{font-size:20px}
+  .panel .ageLink{padding:7px 8px;font-size:12px;gap:4px}
+  .panel .ageChapter p{margin:8px 10px 10px}
+  .study{margin-inline:10px}
+  .panel .study p{margin:4px 0 8px}
+  .studyBuy .price{--size:16px;gap:5px 8px;font-size:12px}
+  .studyBuy .price span{gap:2px}
+  .panel .studyBuy button{min-width:77px}
+  .ageView{gap:10px;padding:10px 10px 2px}
+  .ageThumb{min-width:84px;height:76px}
+  .ageCopy b{font-size:16px}
+  .panel .upgrade>.icon{--size:36px;margin-inline:3px}
+}
+@media (max-width:365px){
+  .panel .ageHeroMain b{font-size:18px}
+  .panel .ageProgress{padding:9px}
+  .studyBuy .price{flex:1}
+  .studyName strong{width:100%}
+  .ageThumb{min-width:75px}
+  .studyStock>span{font-size:12px;gap:4px;--size:17px}
+}
+@media (max-height:500px){
+  .historyPanel .agesHead{position:relative;padding-block:8px}
+  .panel .ageHero,.ageNode.current .ageHero{min-height:83px}
+}
+@media (max-height:500px) and (min-width:500px){
+  .historyPanel .agesHead{position:sticky;display:flex;align-items:center;gap:10px}
+  .historyPanel .ageProgress{flex:1}
+  .studyStock{margin:0;flex:1}
+  .studyStock>span{--size:17px;gap:3px;font-size:11px}
+  .ageNode.current .ageChapter{display:grid;grid-template-columns:38% 1fr}
+  .ageNode.current .ageHero{grid-row:1/3;border-radius:7px 0 0;padding:10px;flex-direction:column;align-items:flex-start}
+  .ageNode.current .ageHeroMain b{font-size:19px}
+  .ageNode.current .ageHero img{filter:brightness(.75)}
+  .ageNode.current .ageLink{font-size:12px;padding:4px 7px}
+  .panel .current .ageChapter p{font-size:12px;margin:7px 10px 4px;line-height:1.45}
+  .panel .current .ageChapter .agePerk{margin-block:0 6px}
+  .current .study,.current .studyDone{grid-column:1/-1}
+  .current .study{padding-top:6px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto}
+  .current .studyBuy{grid-row:1/3;grid-column:2;gap:6px;margin-left:8px;flex-wrap:nowrap}
+  .current .studyName{gap:4px 7px}
+  .current .studyName strong{font-size:13px}
+  .current .studyName em{font-size:12px;--size:15px}
+  .current .studyBuy .price{display:grid;gap:2px;--size:15px}
+  .current .studyBuy button{min-width:77px}
+  .panel .current .ageChapter .study p{margin:3px 0 0}
+}

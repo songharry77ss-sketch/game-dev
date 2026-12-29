@@ -1,0 +1,67 @@
+#familyTitle{scroll-margin-block-start:12px}
+#familyTree{
+  --wire:#8c8768;
+  --pair-gap:8px;
+  display:flex;flex-direction:column;align-items:stretch;
+  gap:0;font-size:13px;line-height:1.35;container-type:inline-size;
+}
+#familyTree .kinGroup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pair-gap);position:relative}
+#familyTree .kinCard{
+  display:flex;gap:9px;align-items:center;min-width:0;
+  background:#213732;color:var(--body);border:1px solid #6b9f893f;border-radius:10px;
+  padding:9px;text-align:left;line-height:1.35;
+}
+#familyTree button.kinCard:hover{background:#29453d}
+#layer #familyTree .portrait{
+  display:block;flex:none;width:49px;height:49px;
+  border-radius:50%;box-shadow:0 0 0 1px #b9c8a961;
+}
+#familyTree .kinInfo{flex:1;min-width:0;overflow-wrap:anywhere}
+#familyTree .kinRole{color:var(--mint);font-size:13px;font-weight:700}
+#familyTree b{display:block;font-size:16px;margin:1px 0}
+#familyTree .kinSerial{display:inline-block;font-size:12px;font-weight:500;color:var(--soft);margin-inline-start:.3em}
+#familyTree .kinAge{font-size:13px;color:#d7e2d9}
+#familyTree .kinCard:has(.departed) .kinAge{color:#edc998}
+#familyTree .kinCard svg{width:14px;height:14px;color:var(--mint);flex:none;margin-left:-6px}
+#familyTree .kinEmpty{color:var(--soft);text-align:center;padding:7px 0}
+#familyTree .kinEmpty:first-child{padding-top:0}
+#familyTree [data-kin-role="self"],#familyTree .kinSingle{width:max(53%,170px);max-width:100%;align-self:center}
+#familyTree [data-kin-role="self"]{
+  background:linear-gradient(115deg,#413b26,#302e20);border-color:#c5a45f8c;
+  gap:12px;padding:9px 12px;
+}
+#familyTree [data-kin-role="self"] .kinRole{color:var(--gold)}
+#layer #familyTree [data-kin-role="self"] .portrait{width:54px;height:54px;box-shadow:0 0 0 1px #e8c581}
+#familyTree .kinSingle{grid-template-columns:1fr}
+/* A shared branch between the two parents and the selected resident. */
+#familyTree .kinParents{padding-bottom:23px}
+#familyTree .kinParents::before,#familyTree .kinParents::after,#familyTree .kinCount::before{
+  content:"";position:absolute;inset-inline-start:50%;border-left:1px solid var(--wire);
+}
+#familyTree .kinParents::before{height:12px;bottom:0}
+#familyTree .kinParents::after{
+  height:11px;bottom:11px;left:calc(25% - var(--pair-gap)/4);right:calc(25% - var(--pair-gap)/4);
+  border:1px solid var(--wire);border-top:0;border-radius:0 0 5px 5px;
+}
+#familyTree .kinParents.kinSingle::after{display:none}
+#familyTree .kinParents.kinSingle::before{height:23px}
+#familyTree .kinCount{position:relative;text-align:center;padding:17px 0 7px;color:var(--gold)}
+#familyTree .kinCount::before{top:0;height:13px}
+#familyTree .kinPartner{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+#familyTree .kinPartner button{width:100%}
+#familyTree .kinPartner .kinRole{display:block}
+#familyTree .kinPartner b{display:inline;margin-right:7px}
+#familyTree .kinPager{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+#familyTree .kinPager button{height:44px;padding:0 16px;color:var(--mint)}
+#familyTree .kinPager button:disabled{opacity:.48}
+@container (max-width:340px){
+  #familyTree .kinCard{padding:7px;gap:7px}
+  #layer #familyTree .portrait{width:41px;height:41px}
+  #familyTree .kinCard svg{width:11px;height:11px}
+  #familyTree b{font-size:15px}
+}
+@container (max-width:275px){
+  #familyTree .kinGroup .kinCard{flex-direction:column;text-align:center;gap:5px;position:relative}
+  #familyTree .kinGroup .kinInfo{width:100%}
+  #familyTree .kinGroup .kinCard svg{position:absolute;right:6px;top:12px}
+}

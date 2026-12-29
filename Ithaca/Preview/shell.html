@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07121a">
+<title>이타카로의 귀환  •  마지막 승선자</title>
+<link rel="icon" href="@mark@">
+<style>@css@</style></head>
+<body>
+<main id="game" aria-label="이타카로의 귀환 프롤로그">
+  <div id="art" aria-hidden="true">
+    <img id="shore" src="@shore@" alt="">
+    <img id="beach" src="@beach@" alt="">
+    <img id="wreck" src="@wreck@" alt="">
+    <img id="voyage" src="@voyage@" alt="">
+  </div>
+  <canvas id="sea" hidden></canvas><div class="shade"></div>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div id="hud"></div>
+  <nav>
+    <button id="full" aria-label="전체 화면" title="전체 화면">
+      <svg width="19" height="19" viewBox="0 0 24 24"><path d="M9 3H3V9 M15 3H21V9 M9 21H3V15 M15 21H21V15"/></svg>
+    </button>
+    <button id="pause" aria-label="조작법과 설정" title="조작법과 설정 (Esc)">
+      <svg width="20" height="19" viewBox="0 0 24 24"><path d="M2 6H6 M12 6H22 M2 17H13 M19 17H22"/><circle cx="9" cy="6" r="3"/><circle cx="16" cy="17" r="3"/></svg>
+      <span>조작법과 설정</span>
+    </button>
+  </nav>
+  <section id="stage"></section>
+  <div id="toast" role="status"></div>
+  <div class="track"><div id="bar"></div></div>
+  <dialog id="settings">
+    <div class="eyebrow">ITHACA &nbsp; / &nbsp; PROLOGUE</div><h2>조작법과 설정</h2>
+    <dl><dt>대화 넘기기</dt><dd>Enter · 스페이스 · 클릭</dd>
+    <dt>해변 살피기</dt><dd>마우스 · 터치 · 방향키</dd>
+    <dt>확인 · 방패 치기</dt><dd>E · 스페이스 · 클릭</dd>
+    <dt>밧줄 자르기</dt><dd>E 또는 화면 버튼</dd>
+    <dt>배 조종하기</dt><dd>A / D · ← / → · 터치</dd>
+    <dt>단서 보기</dt><dd>H · 힌트 버튼</dd></dl>
+    <label><input type="checkbox" id="tap">밧줄을 한 번 눌러 자르기</label>
+    <label><input type="checkbox" id="slow">항해 속도를 절반으로 줄이기</label>
+    <label><input type="checkbox" id="motion">화면 효과 줄이기</label>
+    <div class="buttons"><button class="primary" id="resume">돌아가기</button><button class="sub" id="home">처음으로</button></div>
+  </dialog>
+  <template id="emblem"><img src="@mark@" alt="" class="mark"></template>
+</main>
+<script>@chart@</script>
+<script>@play@</script>
+</body></html>

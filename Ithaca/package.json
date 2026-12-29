@@ -1,0 +1,16 @@
+{
+  "name": "ithaca-shore",
+  "private": true,
+  "version": "0.2.0",
+  "scripts": {
+    "build": "node Arena/pack.mjs",
+    "test": "node --test Tests/web-duel.mjs",
+    "check:edge": "node Tests/arena-check.cjs && node Tests/arena-story.cjs && node Tests/arena-controls.cjs",
+    "check:keyboard": "node Tests/arena-keyboard.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1",
+    "rolldown": "1.6.0",
+    "three": "0.188.0"
+  }
+}
