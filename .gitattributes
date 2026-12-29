@@ -5,6 +5,7 @@
 *.cjs text eol=lf
 *.js text eol=lf
 *.py text eol=lf
+Glassroom/desktop/WebView2-*.txt text eol=lf
 *.png binary
 *.jpg binary
 *.webp binary
